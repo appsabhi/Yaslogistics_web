@@ -2,10 +2,12 @@ const path = require('path');
 const fs = require('fs');
 const express = require('express');
 const cors = require('cors');
+require('dotenv').config({ path: path.resolve(__dirname, '.env') });
 require('dotenv').config();
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
+const HOST = process.env.HOST || '0.0.0.0';
 const NODE_ENV = process.env.NODE_ENV || 'development';
 
 // Configure CORS for local development
@@ -48,13 +50,22 @@ app.use('/api', (req, res) => {
   });
 });
 
-// Serve built React frontend in production (GoDaddy cPanel ready)
+// Serve built React frontend in production when frontend/dist is present
 const frontendDistPath = path.resolve(__dirname, '../frontend/dist');
 if (fs.existsSync(frontendDistPath)) {
   app.use(express.static(frontendDistPath));
 
   app.get('*', (req, res) => {
     res.sendFile(path.join(frontendDistPath, 'index.html'));
+  });
+} else {
+  app.get('/', (req, res) => {
+    res.status(200).json({
+      status: 'ok',
+      service: 'YAS Logistics KSA API',
+      environment: NODE_ENV,
+      message: 'Backend is running. Upload frontend/dist or serve the frontend separately.',
+    });
   });
 }
 
@@ -67,6 +78,6 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`YAS Logistics KSA API running on http://localhost:${PORT} (${NODE_ENV})`);
+app.listen(PORT, HOST, () => {
+  console.log(`YAS Logistics KSA API running on http://${HOST}:${PORT} (${NODE_ENV})`);
 });
