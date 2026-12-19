@@ -1,0 +1,90 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Sizes */
+.btn--sm {
+  font-size: var(--text-xs);
+  padding: 0.625rem 1.125rem;
+}
+
+.btn--md {
+  font-size: var(--text-sm);
+  padding: 0.85rem 1.5rem;
+}
+
+.btn--lg {
+  font-size: var(--text-base);
+  padding: 1rem 2rem;
+}
+
+/* Variants */
+.btn--primary {
+  background-color: var(--color-deep-green);
+  color: var(--color-white);
+  border-color: var(--color-deep-green);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: var(--color-deep-green-dark);
+  border-color: var(--color-deep-green-dark);
+}
+
+.btn--accent {
+  background-color: var(--color-bright-green);
+  color: var(--color-navy);
+  border-color: var(--color-bright-green);
+  font-weight: var(--weight-semibold);
+}
+
+.btn--accent:hover:not(:disabled) {
+  background-color: var(--color-light-green);
+  border-color: var(--color-light-green);
+}
+
+.btn--secondary {
+  background-color: transparent;
+  color: var(--color-navy);
+  border-color: var(--color-surface-border);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  border-color: var(--color-navy);
+  background-color: var(--color-surface-subtle);
+}
+
+.btn--ghost-light {
+  background-color: transparent;
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.btn--ghost-light:hover:not(:disabled) {
+  border-color: var(--color-light-green);
+  color: var(--color-light-green);
+}

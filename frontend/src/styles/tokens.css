@@ -1,0 +1,99 @@
+/* ==========================================================================
+   YAS Logistics KSA — Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --color-deep-green: #006b3f;
+  --color-bright-green: #27b52b;
+  --color-light-green: #8bd16d;
+  --color-navy: #071a2e;
+  --color-white: #ffffff;
+
+  /* Derived Brand Tints & Shades */
+  --color-deep-green-dark: #005230;
+  --color-deep-green-soft: #e6f2ec;
+  --color-navy-elevated: #0d2642;
+  --color-navy-muted: #1b3654;
+
+  /* Subtle Brand-Tinted Neutrals */
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f4f7f4;
+  --color-surface-border: #dce5df;
+  --color-text-primary: #071a2e;
+  --color-text-secondary: #3c4f61;
+  --color-text-muted: #5c7080;
+  --color-text-inverse: #ffffff;
+  --color-text-inverse-muted: #b8c7d4;
+
+  /* Typography */
+  --font-heading: 'Agoma', 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: clamp(1.5rem, 2.2vw, 2rem);
+  --text-3xl: clamp(2rem, 3.2vw, 2.75rem);
+  --text-4xl: clamp(2.5rem, 4.5vw, 3.75rem);
+
+  /* Font Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Line Heights */
+  --leading-tight: 1.12;
+  --leading-snug: 1.28;
+  --leading-normal: 1.6;
+
+  /* Letter Spacing */
+  --tracking-tight: -0.025em;
+  --tracking-normal: -0.005em;
+  --tracking-wide: 0.06em;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Layout */
+  --container-max: 1240px;
+  --container-padding: clamp(1.25rem, 4vw, 2.5rem);
+  --header-height: 76px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(7, 26, 46, 0.06);
+  --shadow-md: 0 8px 24px rgba(7, 26, 46, 0.08);
+  --shadow-lg: 0 16px 40px rgba(7, 26, 46, 0.14);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --duration-fast: 180ms;
+  --duration-normal: 300ms;
+  --duration-slow: 480ms;
+
+  /* Layers */
+  --z-header: 100;
+  --z-drawer: 200;
+}

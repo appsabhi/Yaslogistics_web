@@ -1,0 +1,900 @@
+/* ==========================================================================
+   YAS Logistics KSA — Refined Home Page
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Framed Cinematic Hero
+   -------------------------------------------------------------------------- */
+.k-hero-frame {
+  background-color: var(--color-white);
+  padding: 12px;
+}
+
+.k-hero {
+  position: relative;
+  min-height: calc(100vh - 24px);
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border-radius: 20px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.k-hero__layer {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 24px);
+  display: flex;
+  align-items: flex-end;
+  padding-top: 126px;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* Three vertical falling slices (left, center, right) */
+.k-hero-slice {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.k-hero-slice--left {
+  z-index: 3;
+  clip-path: inset(0 calc(66.666% - 0.5px) 0 0);
+}
+
+.k-hero-slice--center {
+  z-index: 2;
+  clip-path: inset(0 calc(33.333% - 0.5px) 0 calc(33.333% - 0.5px));
+}
+
+.k-hero-slice--right {
+  z-index: 1;
+  clip-path: inset(0 0 0 calc(66.666% - 0.5px));
+}
+
+.k-hero__backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.k-hero__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: 0.78;
+}
+
+/* Sophisticated controlled navy overlay for high text contrast */
+.k-hero__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      95deg,
+      rgba(7, 26, 46, 0.94) 0%,
+      rgba(7, 26, 46, 0.76) 46%,
+      rgba(7, 26, 46, 0.24) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(7, 26, 46, 0.62) 0%,
+      rgba(7, 26, 46, 0.08) 38%,
+      rgba(7, 26, 46, 0.88) 100%
+    );
+}
+
+[dir='rtl'] .k-hero__vignette {
+  background:
+    linear-gradient(
+      -95deg,
+      rgba(7, 26, 46, 0.94) 0%,
+      rgba(7, 26, 46, 0.76) 46%,
+      rgba(7, 26, 46, 0.24) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(7, 26, 46, 0.62) 0%,
+      rgba(7, 26, 46, 0.08) 38%,
+      rgba(7, 26, 46, 0.88) 100%
+    );
+}
+
+.k-hero__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 7vw, 5rem);
+}
+
+.k-hero__content {
+  max-width: 760px;
+}
+
+.k-hero__mask {
+  overflow: hidden;
+  display: block;
+}
+
+.k-hero__title {
+  color: var(--color-white);
+  font-size: clamp(2.85rem, 6.2vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-6);
+}
+
+.k-hero__line {
+  display: block;
+}
+
+.k-hero__line--2 {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-bright-green);
+  padding-bottom: 4px;
+}
+
+.k-hero__lead {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  line-height: 1.65;
+  max-width: 46ch;
+  margin-bottom: var(--space-8);
+}
+
+.k-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.k-hero__btn-primary {
+  font-weight: var(--weight-bold);
+  padding-inline: 2rem;
+}
+
+.k-hero__btn-secondary {
+  border-color: rgba(255, 255, 255, 0.48);
+  background-color: rgba(7, 26, 46, 0.42);
+}
+
+.k-hero__btn-secondary:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--color-white);
+  color: var(--color-white);
+}
+
+@keyframes slideUpMask {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Creative Company Intro Section (Y-Chevron Brand Geometry & Shadows)
+   -------------------------------------------------------------------------- */
+.intro-section {
+  background-color: var(--color-white);
+  padding-block: clamp(5rem, 8.5vw, 8rem);
+  overflow: hidden;
+}
+
+.intro-section__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(3rem, 6vw, 5.5rem);
+  align-items: center;
+}
+
+.intro-section__eyebrow {
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-deep-green);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+
+.intro-section__heading {
+  font-size: var(--text-3xl);
+  line-height: 1.08;
+  margin-bottom: var(--space-5);
+  max-width: 19ch;
+}
+
+.intro-section__body {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-7);
+  max-width: 52ch;
+}
+
+.intro-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+  padding-block: var(--space-5);
+  margin-bottom: var(--space-7);
+  border-top: 1px solid var(--color-surface-border);
+  border-bottom: 1px solid var(--color-surface-border);
+}
+
+.intro-point__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-navy);
+  margin-bottom: 4px;
+}
+
+.intro-point__desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* Sculpted Y-Chevron Brand Visual */
+.intro-visual {
+  position: relative;
+  padding: 18px 18px 24px 0;
+}
+
+.intro-visual__shadow-wing {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 12px;
+}
+
+.intro-visual__shadow-wing--deep {
+  top: 22px;
+  left: 22px;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-navy);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 84% 100%, 0 100%);
+  box-shadow: 0 24px 48px rgba(7, 26, 46, 0.22);
+}
+
+.intro-visual__shadow-wing--bright {
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 12px;
+  background: linear-gradient(135deg, var(--color-deep-green) 0%, var(--color-bright-green) 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 84% 100%, 0 100%);
+}
+
+.intro-visual__frame {
+  position: relative;
+  z-index: 2;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--color-navy);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 84% 100%, 0 100%);
+  box-shadow: 0 18px 40px rgba(7, 26, 46, 0.25);
+}
+
+.intro-visual__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.intro-visual__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(7, 26, 46, 0.65) 100%);
+}
+
+/* Three-tone chevron bars echoing the YAS logo */
+.intro-visual__chevron-badge {
+  position: absolute;
+  left: var(--space-5);
+  bottom: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.intro-visual__bar {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.intro-visual__bar--1 {
+  width: 48px;
+  background-color: var(--color-deep-green);
+}
+
+.intro-visual__bar--2 {
+  width: 34px;
+  background-color: var(--color-bright-green);
+}
+
+.intro-visual__bar--3 {
+  width: 22px;
+  background-color: var(--color-light-green);
+}
+
+/* --------------------------------------------------------------------------
+   3. Premium Simple Worldwide Map Section
+   -------------------------------------------------------------------------- */
+.world-section {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  padding-block: clamp(5rem, 8.5vw, 8rem);
+}
+
+.world-stage {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.world-map {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #051323;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.world-map__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+}
+
+.world-map__scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 55% 48%, rgba(0, 107, 63, 0.18) 0%, rgba(7, 26, 46, 0.84) 82%);
+  pointer-events: none;
+}
+
+.world-map__arcs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.world-origin {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.world-origin__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-bright-green);
+  border: 2px solid var(--color-white);
+}
+
+.world-origin__label {
+  font-size: 0.7rem;
+  font-weight: var(--weight-bold);
+  color: var(--color-white);
+}
+
+/* Minimal clean map nodes */
+.world-node {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  color: rgba(255, 255, 255, 0.78);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.world-node:hover,
+.world-node--active {
+  color: var(--color-white);
+  z-index: 4;
+}
+
+.world-node__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(139, 209, 109, 0.75);
+  transition:
+    transform var(--duration-fast) var(--ease-out-expo),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.world-node--active .world-node__dot {
+  background-color: var(--color-bright-green);
+  transform: scale(1.35);
+}
+
+.world-node__label {
+  font-size: 0.72rem;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.world-node--active .world-node__label {
+  font-weight: var(--weight-bold);
+  color: var(--color-light-green);
+}
+
+.world-section__heading {
+  color: var(--color-white);
+  font-size: var(--text-3xl);
+  line-height: 1.08;
+  margin-bottom: var(--space-3);
+}
+
+.world-section__intro {
+  color: var(--color-text-inverse-muted);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  margin-bottom: var(--space-6);
+}
+
+.world-list {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-6);
+}
+
+.world-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: start;
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 11px 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-inverse-muted);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    padding-inline-start var(--duration-fast) var(--ease-out-expo);
+}
+
+.world-row:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.world-row:hover {
+  color: var(--color-white);
+}
+
+.world-row--active {
+  color: var(--color-light-green);
+  font-weight: var(--weight-semibold);
+  padding-inline-start: var(--space-2);
+}
+
+.world-row__icon {
+  color: rgba(139, 209, 109, 0.5);
+  flex-shrink: 0;
+}
+
+.world-row--active .world-row__icon {
+  color: var(--color-bright-green);
+}
+
+.world-brief {
+  border-inline-start: 2px solid var(--color-bright-green);
+  padding-inline-start: var(--space-4);
+}
+
+.world-brief__summary {
+  color: var(--color-text-inverse-muted);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  margin-bottom: var(--space-2);
+}
+
+.world-brief__modes {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-light-green);
+}
+
+/* --------------------------------------------------------------------------
+   4. THE WORLD INSIDE A CONTAINER — Scroll-Driven 3D Experience
+   -------------------------------------------------------------------------- */
+.world-container-section {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border-top: 1px solid rgba(139, 209, 109, 0.16);
+}
+
+.wc-scroll {
+  position: relative;
+  height: 440vh;
+}
+
+.wc-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.wc-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.wc-canvas-fallback {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-navy);
+}
+
+.wc-overlay {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.wc-hud {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.wc-nav {
+  pointer-events: auto;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.wc-step {
+  width: 42px;
+  height: 34px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(7, 26, 46, 0.72);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-inverse-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.wc-step--active,
+.wc-step:hover {
+  background-color: var(--color-bright-green);
+  border-color: var(--color-bright-green);
+  color: var(--color-navy);
+}
+
+.wc-copy-stack {
+  position: relative;
+  min-height: 290px;
+}
+
+.wc-copy-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.wc-eyebrow {
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.14em;
+  color: var(--color-light-green);
+  margin-bottom: var(--space-3);
+}
+
+.wc-title {
+  color: var(--color-white);
+  font-size: clamp(2.4rem, 4.4vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-4);
+}
+
+.wc-rule {
+  width: 56px;
+  height: 3px;
+  background-color: var(--color-bright-green);
+  margin-bottom: var(--space-4);
+}
+
+.wc-sub {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  max-width: 42ch;
+}
+
+.wc-cta {
+  margin-top: var(--space-6);
+  pointer-events: auto;
+}
+
+/* Lightweight Mobile & Reduced-Motion Alternative */
+.wc-mobile {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-block: clamp(4rem, 8vw, 6rem);
+}
+
+.wc-mobile__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.wc-mobile__card {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.wc-mobile__media {
+  background: radial-gradient(circle at center, rgba(0, 107, 63, 0.22) 0%, #051323 80%);
+  padding: var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.wc-mobile__img {
+  max-height: 180px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.5));
+}
+
+.wc-mobile__body {
+  padding: var(--space-6);
+}
+
+.wc-mobile__title {
+  color: var(--color-white);
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-scroll {
+    display: none;
+  }
+
+  .wc-mobile {
+    display: flex;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Clients Logo Strip
+   -------------------------------------------------------------------------- */
+.clients-section {
+  background-color: var(--color-white);
+  padding-block: clamp(4rem, 7vw, 6rem);
+  border-top: 1px solid var(--color-surface-border);
+}
+
+.clients-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.clients-section__heading {
+  font-size: var(--text-2xl);
+}
+
+.clients-section__note {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-4);
+}
+
+.client-slot {
+  height: 76px;
+  border: 1px dashed var(--color-surface-border);
+  border-radius: 4px;
+  background-color: var(--color-surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+}
+
+.client-slot__mark {
+  color: var(--color-deep-green);
+  opacity: 0.65;
+}
+
+/* --------------------------------------------------------------------------
+   5. Final CTA Section (Architectural Two-Column Split)
+   -------------------------------------------------------------------------- */
+.portal-section {
+  background-color: var(--color-deep-green);
+  background-image: linear-gradient(135deg, #005b35 0%, var(--color-deep-green) 60%, #007444 100%);
+  color: var(--color-white);
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+
+.portal-section__grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: end;
+}
+
+.portal-section__heading {
+  color: var(--color-white);
+  font-size: clamp(2.5rem, 4.8vw, 4rem);
+  line-height: 1.04;
+  margin-bottom: var(--space-5);
+  max-width: 16ch;
+}
+
+.portal-section__text {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: var(--text-lg);
+  line-height: 1.65;
+  max-width: 48ch;
+}
+
+.portal-section__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  justify-self: end;
+}
+
+.portal-section__actions .btn {
+  min-width: 260px;
+  justify-content: space-between;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (1440px, 1280px, 768px, 390px, 360px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .intro-section__grid,
+  .world-stage,
+  .portal-section__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wc-scroll {
+    display: none;
+  }
+
+  .wc-mobile {
+    display: flex;
+  }
+
+  .clients-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .portal-section__actions {
+    justify-self: start;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .k-hero-frame {
+    padding: 8px;
+  }
+
+  .k-hero,
+  .k-hero__layer {
+    min-height: calc(100vh - 16px);
+  }
+
+  .k-hero {
+    border-radius: 16px;
+  }
+
+  .k-hero__layer {
+    padding-top: 112px;
+  }
+
+  .intro-points {
+    grid-template-columns: 1fr;
+  }
+
+  .world-map {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 540px) {
+  .clients-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .world-node__label {
+    font-size: 0.62rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .k-hero__title {
+    font-size: 2.35rem;
+  }
+
+  .k-hero__actions,
+  .portal-section__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .k-hero__actions .btn,
+  .portal-section__actions .btn {
+    width: 100%;
+    min-width: 0;
+  }
+}
