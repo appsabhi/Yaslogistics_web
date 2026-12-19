@@ -21,6 +21,9 @@ const NAV_LABELS = {
   ],
 };
 
+// Set to true to re-enable the Arabic/English switcher in header and mobile drawer.
+const SHOW_LANG_SWITCH = false;
+
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { pathname } = useLocation();
@@ -86,15 +89,17 @@ export default function Navbar() {
               </a>
             </div>
 
-            <button
-              type="button"
-              className="navbar-lang"
-              onClick={toggleLang}
-              aria-label={lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
-            >
-              <Globe size={14} />
-              <span>{langSwitchLabel}</span>
-            </button>
+            {SHOW_LANG_SWITCH && (
+              <button
+                type="button"
+                className="navbar-lang"
+                onClick={toggleLang}
+                aria-label={lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
+              >
+                <Globe size={14} />
+                <span>{langSwitchLabel}</span>
+              </button>
+            )}
 
             <Link to="/contact" className="navbar-cta">
               <span>{ctaLabel}</span>
@@ -144,10 +149,12 @@ export default function Navbar() {
           </ul>
 
           <div className="navbar-drawer__footer">
-            <button type="button" className="navbar-drawer__lang" onClick={toggleLang}>
-              <Globe size={16} />
-              <span>{langSwitchLabel}</span>
-            </button>
+            {SHOW_LANG_SWITCH && (
+              <button type="button" className="navbar-drawer__lang" onClick={toggleLang}>
+                <Globe size={16} />
+                <span>{langSwitchLabel}</span>
+              </button>
+            )}
 
             <Link to="/contact" className="navbar-drawer__cta">
               <span>{ctaLabel}</span>

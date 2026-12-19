@@ -1,12 +1,24 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import About from './pages/About';
 import Services from './pages/Services';
 import Downloads from './pages/Downloads';
 import Contact from './pages/Contact';
+import { initSmoothScroll, resetScrollPosition } from './utils/scrollSetup';
 
 export default function App() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    return initSmoothScroll();
+  }, []);
+
+  useEffect(() => {
+    resetScrollPosition();
+  }, [pathname]);
+
   return (
     <Routes>
       <Route element={<Layout />}>

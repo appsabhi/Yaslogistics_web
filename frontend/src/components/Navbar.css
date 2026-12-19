@@ -16,6 +16,7 @@
 .navbar-deck {
   pointer-events: auto;
   position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -247,11 +248,12 @@
   inset: 0;
   background-color: var(--color-navy);
   color: var(--color-white);
-  z-index: -1;
+  z-index: 1;
   padding: 112px var(--container-padding) var(--space-8);
   opacity: 0;
   pointer-events: none;
   transform: translateY(-14px);
+  overflow-y: auto;
   transition:
     opacity var(--duration-normal) var(--ease-out-expo),
     transform var(--duration-normal) var(--ease-out-expo);
@@ -384,5 +386,25 @@
   .navbar-wing {
     padding: 5px 16px 8px;
     border-radius: 0 0 14px 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar-deck {
+    padding: 4px 6px;
+    gap: var(--space-2);
+  }
+
+  .navbar-logo {
+    height: 44px;
+  }
+
+  .navbar-wing {
+    padding: 4px 12px 6px;
+  }
+
+  .navbar-toggle {
+    width: 40px;
+    height: 40px;
   }
 }

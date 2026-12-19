@@ -1,6 +1,6 @@
-import { lazy, Suspense, useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Globe, MapPin } from 'lucide-react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, MapPin } from 'lucide-react';
 import Button from '../components/Button';
 import { useLanguage } from '../context/LanguageContext';
 import './Home.css';
@@ -8,6 +8,26 @@ import './Home.css';
 const ContainerWorldCanvas = lazy(() =>
   import('../components/ContainerWorld/ContainerWorldCanvas')
 );
+const GlobalCorridorGlobe = lazy(() =>
+  import('../components/GlobalCorridorGlobe')
+);
+
+const GLOBE_REGIONS = {
+  en: [
+    { id: 'gcc', label: 'GCC' },
+    { id: 'europe', label: 'Europe' },
+    { id: 'asia', label: 'Asia-Pacific' },
+    { id: 'americas', label: 'N. America' },
+    { id: 'africa', label: 'Africa' },
+  ],
+  ar: [
+    { id: 'gcc', label: 'الخليج' },
+    { id: 'europe', label: 'أوروبا' },
+    { id: 'asia', label: 'آسيا' },
+    { id: 'americas', label: 'أمريكا ش.' },
+    { id: 'africa', label: 'أفريقيا' },
+  ],
+};
 
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1];
 const EASE_GRAVITY_FALL = [0.22, 1, 0.36, 1];
@@ -57,8 +77,8 @@ const HOME_COPY = {
         summary:
           'Direct cross-border road transport and regional sea-air links connecting Saudi Arabia with neighboring Gulf markets.',
         modes: 'Road Services · Customs Clearance · Regional Freight',
-        coords: { top: '53%', left: '61%' },
-        arc: 'M 58 49 Q 60 47 61 53',
+        coords: { top: '61%', left: '65%' },
+        arc: 'M 58 49 Q 63 52 65 61',
       },
       {
         id: 'europe',
@@ -109,45 +129,57 @@ const HOME_COPY = {
         num: '01',
         tag: '01 — INTRODUCTION',
         title: 'One Container. Multiple Connections.',
+        watermark: 'YAS',
         detail:
           'A single standardized unit engineered to move seamlessly across road, ocean, air, and regulatory borders.',
-        image: '/images/machine-container.png',
+        image: '/images/cargo-truck-driving-past-cargo-ship-airplane-sunset.jpg',
+        bgImage: null,
       },
       {
         id: 'road',
         num: '02',
         tag: '02 — ROAD FREIGHT',
         title: 'Road Freight',
+        watermark: 'ROAD',
         detail:
           'Heavy cargo trucks and dedicated fleets connecting Saudi industrial hubs and cross-border overland corridors.',
-        image: '/images/machine-truck.png',
+        image: '/images/truck-with-white-trailer-drives-down-road-with-mountains-background.jpg',
+        bgImage: '/images/truck-with-white-trailer-drives-down-road-with-mountains-background.jpg',
       },
       {
         id: 'sea',
         num: '03',
         tag: '03 — SEA FREIGHT',
         title: 'Sea Freight',
+        watermark: 'SEA',
         detail:
           'Coordinated ocean container shipping linking international maritime ports with Saudi gateways.',
-        image: '/images/machine-ship.png',
+        image:
+          '/images/international-container-cargo-ship-harborfreight-transportation-shipping-ai-generative.jpg',
+        bgImage:
+          '/images/international-container-cargo-ship-harborfreight-transportation-shipping-ai-generative.jpg',
       },
       {
         id: 'air',
         num: '04',
         tag: '04 — AIR FREIGHT',
         title: 'Air Freight',
+        watermark: 'AIR',
         detail:
           'Priority cargo aircraft operations delivering time-critical shipments across global air corridors.',
-        image: '/images/machine-plane.png',
+        image: '/images/airplane-track-front-view-generative-ai.jpg',
+        bgImage: '/images/airplane-track-front-view-generative-ai.jpg',
       },
       {
         id: 'customs',
         num: '05',
         tag: '05 — CUSTOMS CLEARANCE',
         title: 'Customs Clearance',
+        watermark: 'CUSTOMS',
         detail:
           'Layered shipping documentation, inspection coordination, and regulatory clearance for smooth cargo release.',
-        image: '/images/machine-docs.png',
+        image: '/images/business-partners-checking-signing-document.jpg',
+        bgImage: '/images/business-partners-checking-signing-document.jpg',
       },
     ],
 
@@ -188,8 +220,8 @@ const HOME_COPY = {
         summary:
           'نقل بري مباشر عبر الحدود وروابط بحرية وجوية إقليمية تربط المملكة بأسواق الخليج والمنطقة.',
         modes: 'النقل البري · التخليص الجمركي · الشحن الإقليمي',
-        coords: { top: '53%', left: '61%' },
-        arc: 'M 58 49 Q 60 47 61 53',
+        coords: { top: '61%', left: '65%' },
+        arc: 'M 58 49 Q 63 52 65 61',
       },
       {
         id: 'europe',
@@ -240,45 +272,57 @@ const HOME_COPY = {
         num: '01',
         tag: '01 — المقدمة',
         title: 'حاوية واحدة. روابط متعددة.',
+        watermark: 'YAS',
         detail:
           'وحدة شحن قياسية مصممة للانتقال بسلاسة عبر الطرق البرية والممرات البحرية والجوية والحدود الجمركية.',
-        image: '/images/machine-container.png',
+        image: '/images/cargo-truck-driving-past-cargo-ship-airplane-sunset.jpg',
+        bgImage: null,
       },
       {
         id: 'road',
         num: '02',
         tag: '02 — الشحن البري',
         title: 'الشحن البري',
+        watermark: 'ROAD',
         detail:
           'شاحنات ثقيلة وأساطيل مخصصة تربط المراكز الصناعية في المملكة والممرات البرية الإقليمية.',
-        image: '/images/machine-truck.png',
+        image: '/images/truck-with-white-trailer-drives-down-road-with-mountains-background.jpg',
+        bgImage: '/images/truck-with-white-trailer-drives-down-road-with-mountains-background.jpg',
       },
       {
         id: 'sea',
         num: '03',
         tag: '03 — الشحن البحري',
         title: 'الشحن البحري',
+        watermark: 'SEA',
         detail:
           'شحن حاويات بحري منسق يربط الموانئ العالمية ببوابات المملكة البحرية.',
-        image: '/images/machine-ship.png',
+        image:
+          '/images/international-container-cargo-ship-harborfreight-transportation-shipping-ai-generative.jpg',
+        bgImage:
+          '/images/international-container-cargo-ship-harborfreight-transportation-shipping-ai-generative.jpg',
       },
       {
         id: 'air',
         num: '04',
         tag: '04 — الشحن الجوي',
         title: 'الشحن الجوي',
+        watermark: 'AIR',
         detail:
           'عمليات شحن جوي عاجلة لنقل الشحنات الحساسة للوقت عبر الممرات الجوية العالمية.',
-        image: '/images/machine-plane.png',
+        image: '/images/airplane-track-front-view-generative-ai.jpg',
+        bgImage: '/images/airplane-track-front-view-generative-ai.jpg',
       },
       {
         id: 'customs',
         num: '05',
         tag: '05 — التخليص الجمركي',
         title: 'التخليص الجمركي',
+        watermark: 'CUSTOMS',
         detail:
           'مستندات شحن منظمة وتنسيق الفحص والإفراج الجمركي لضمان انسيابية البضائع.',
-        image: '/images/machine-docs.png',
+        image: '/images/business-partners-checking-signing-document.jpg',
+        bgImage: '/images/business-partners-checking-signing-document.jpg',
       },
     ],
 
@@ -292,128 +336,37 @@ const HOME_COPY = {
   },
 };
 
-function JourneyServicesSection({ copy }) {
-  const containerRef = useRef(null);
-  const [activeIdx, setActiveIdx] = useState(0);
+function JourneyServicesSection({ lang, readyToMount }) {
+  const [mountCanvas, setMountCanvas] = useState(false);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end'],
-  });
+  useEffect(() => {
+    if (!readyToMount || mountCanvas) return undefined;
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(() => setMountCanvas(true), { timeout: 400 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(() => setMountCanvas(true), 80);
+    return () => window.clearTimeout(timer);
+  }, [readyToMount, mountCanvas]);
 
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    const nextIdx =
-      latest < 0.19 ? 0 : latest < 0.41 ? 1 : latest < 0.63 ? 2 : latest < 0.83 ? 3 : 4;
-    setActiveIdx((prev) => (prev !== nextIdx ? nextIdx : prev));
-  });
-
-  const o0 = useTransform(scrollYProgress, [0, 0.16, 0.21], [1, 1, 0]);
-  const o1 = useTransform(scrollYProgress, [0.18, 0.24, 0.38, 0.43], [0, 1, 1, 0]);
-  const o2 = useTransform(scrollYProgress, [0.4, 0.46, 0.6, 0.65], [0, 1, 1, 0]);
-  const o3 = useTransform(scrollYProgress, [0.62, 0.68, 0.8, 0.85], [0, 1, 1, 0]);
-  const o4 = useTransform(scrollYProgress, [0.82, 0.87, 1], [0, 1, 1]);
-  const textOpacities = [o0, o1, o2, o3, o4];
-
-  const handleStageSelect = (idx) => {
-    setActiveIdx(idx);
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const totalScrollable = containerRef.current.offsetHeight - window.innerHeight;
-    if (totalScrollable <= 0) return;
-    const targets = [0.05, 0.31, 0.53, 0.74, 0.94];
-    const targetY = window.scrollY + rect.top + totalScrollable * targets[idx];
-    window.scrollTo({ top: targetY, behavior: 'smooth' });
-  };
+  if (!mountCanvas) {
+    return (
+      <section className="ts-track" aria-label="Freight terminal journey">
+        <div className="ts-stage" />
+      </section>
+    );
+  }
 
   return (
-    <section className="world-container-section">
-      {/* Desktop 3D Scroll-Driven Experience */}
-      <div ref={containerRef} className="wc-scroll">
-        <div className="wc-sticky">
-          <div className="wc-canvas-wrap" aria-hidden="true">
-            <Suspense fallback={<div className="wc-canvas-fallback" />}>
-              <ContainerWorldCanvas scrollProgress={scrollYProgress} />
-            </Suspense>
-          </div>
-
-          <div className="container wc-overlay">
-            <div className="wc-hud">
-              <div className="wc-nav" role="tablist" aria-label="The World Inside A Container">
-                {copy.machineScenes.map((scene, idx) => (
-                  <button
-                    key={scene.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeIdx === idx}
-                    onClick={() => handleStageSelect(idx)}
-                    className={`wc-step ${activeIdx === idx ? 'wc-step--active' : ''}`}
-                  >
-                    {scene.num}
-                  </button>
-                ))}
-              </div>
-
-              <div className="wc-copy-stack">
-                {copy.machineScenes.map((scene, idx) => (
-                  <motion.div
-                    key={scene.id}
-                    className="wc-copy-item"
-                    style={{
-                      opacity: textOpacities[idx],
-                      pointerEvents: activeIdx === idx ? 'auto' : 'none',
-                    }}
-                  >
-                    <span className="wc-eyebrow">{scene.tag}</span>
-                    <h2 className="wc-title">{scene.title}</h2>
-                    <div className="wc-rule" />
-                    <p className="wc-sub">{scene.detail}</p>
-                    {idx === 4 && (
-                      <div className="wc-cta">
-                        <Button to="/services" variant="accent" size="md">
-                          {copy.servicesCta}
-                          <ArrowRight size={16} />
-                        </Button>
-                      </div>
-                    )}
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Lightweight Mobile & Reduced-Motion Alternative */}
-      <div className="container wc-mobile">
-        <div className="wc-mobile__head">
-          <span className="wc-eyebrow">{copy.servicesEyebrow}</span>
-          <h2 className="wc-title">{copy.servicesHeading}</h2>
-          <p className="wc-sub">{copy.servicesSub}</p>
-        </div>
-
-        <div className="wc-mobile__list">
-          {copy.machineScenes.map((scene) => (
-            <article key={scene.id} className="wc-mobile__card">
-              <div className="wc-mobile__media">
-                <img src={scene.image} alt={scene.title} className="wc-mobile__img" />
-              </div>
-              <div className="wc-mobile__body">
-                <span className="wc-eyebrow">{scene.tag}</span>
-                <h3 className="wc-mobile__title">{scene.title}</h3>
-                <p className="wc-sub">{scene.detail}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="wc-mobile__cta">
-          <Button to="/services" variant="accent" size="md">
-            {copy.servicesCta}
-            <ArrowRight size={16} />
-          </Button>
-        </div>
-      </div>
-    </section>
+    <Suspense
+      fallback={
+        <section className="ts-track" aria-label="Freight terminal journey">
+          <div className="ts-stage" />
+        </section>
+      }
+    >
+      <ContainerWorldCanvas lang={lang} />
+    </Suspense>
   );
 }
 
@@ -427,10 +380,8 @@ export default function Home() {
     }
     return false;
   });
-  const [activeRegionId, setActiveRegionId] = useState('europe');
-
-  const activeRegion =
-    copy.worldRegions.find((r) => r.id === activeRegionId) || copy.worldRegions[0];
+  // Section 3 (3D Global Corridors Globe) temporarily hidden — kept for easy restore.
+  const showWorldSection = false;
 
   const renderHeroLayer = (isInteractive) => (
     <div
@@ -516,169 +467,81 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Creative Company Intro Section (Y-Chevron Brand Geometry) */}
+      {/* 2. Architectural Overlapping Company Intro Section */}
       <motion.section
         className="intro-section"
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.16 }}
-        transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
+        viewport={{ once: true, amount: 0.14 }}
+        transition={{ duration: 1.35, ease: EASE_OUT_EXPO }}
       >
-        <div className="container intro-section__grid">
-          <div className="intro-section__copy">
-            <span className="intro-section__eyebrow">{copy.introEyebrow}</span>
-            <h2 className="intro-section__heading">{copy.introHeading}</h2>
-            <p className="intro-section__body">{copy.introBody}</p>
-
-            <div className="intro-points">
-              {copy.introPoints.map((pt) => (
-                <div key={pt.title} className="intro-point">
-                  <h3 className="intro-point__title">{pt.title}</h3>
-                  <p className="intro-point__desc">{pt.desc}</p>
-                </div>
-              ))}
-            </div>
-
-            <Button to="/about" variant="secondary" size="md">
+        <div className="container intro-compose">
+          {/* Overlapping Crisp Manifesto Plaque */}
+          <motion.div
+            className="intro-plaque"
+            initial={{ opacity: 0, x: -16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 1.35, delay: 0.2, ease: EASE_OUT_EXPO }}
+          >
+            <h2 className="intro-heading">
+              {lang === 'ar' ? 'من نحن' : 'Who We Are'}
+            </h2>
+            <p className="intro-body">{copy.introBody}</p>
+            <Button to="/about" variant="secondary" size="md" className="intro-cta">
               {copy.introCta}
               <ArrowRight size={16} />
             </Button>
-          </div>
+          </motion.div>
 
-          {/* Sculpted Y-Chevron Layered Visual Composition */}
-          <div className="intro-visual" aria-hidden="true">
-            <div className="intro-visual__shadow-wing intro-visual__shadow-wing--deep" />
-            <div className="intro-visual__shadow-wing intro-visual__shadow-wing--bright" />
-            <div className="intro-visual__frame">
-              <img
-                src="/images/business-partners-checking-signing-document.jpg"
-                alt=""
-                className="intro-visual__img"
-              />
-              <div className="intro-visual__scrim" />
-              <div className="intro-visual__chevron-badge">
-                <span className="intro-visual__bar intro-visual__bar--1" />
-                <span className="intro-visual__bar intro-visual__bar--2" />
-                <span className="intro-visual__bar intro-visual__bar--3" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </motion.section>
-
-      {/* 3. Premium Simple Worldwide Map Section */}
-      <motion.section
-        className="world-section"
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.14 }}
-        transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-      >
-        <div className="container world-stage">
-          <div className="world-map">
+          {/* Offset Full-Height Harbor Photograph */}
+          <motion.div
+            className="intro-photo-wrap"
+            initial={{ opacity: 0, x: 16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 1.5, delay: 0.1, ease: EASE_OUT_EXPO }}
+          >
             <img
-              src="/images/high-tech-view-futuristic-earth.jpg"
-              alt="Global trade network connecting Saudi Arabia worldwide"
-              className="world-map__img"
+              src="/images/international-container-cargo-ship-harborfreight-transportation-shipping-ai-generative.jpg"
+              alt="International container ship docked at freight harbor"
+              className="intro-photo"
             />
-            <div className="world-map__scrim" aria-hidden="true" />
-
-            <svg
-              className="world-map__arcs"
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              {copy.worldRegions.map((region) => {
-                const isActive = region.id === activeRegion.id;
-                return (
-                  <motion.path
-                    key={region.id}
-                    d={region.arc}
-                    fill="none"
-                    stroke={isActive ? '#27B52B' : 'rgba(139, 209, 109, 0.28)'}
-                    strokeWidth={isActive ? '0.6' : '0.3'}
-                    strokeDasharray={isActive ? 'none' : '1.2 1.2'}
-                    initial={{ pathLength: 0 }}
-                    whileInView={{ pathLength: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1.1, ease: EASE_OUT_EXPO }}
-                  />
-                );
-              })}
-            </svg>
-
-            {/* Minimal KSA Origin Dot */}
-            <div className="world-origin" style={{ top: '49%', left: '58%' }}>
-              <span className="world-origin__dot" />
-              <span className="world-origin__label">KSA</span>
-            </div>
-
-            {/* Minimal Region Nodes */}
-            {copy.worldRegions.map((region) => {
-              const isActive = region.id === activeRegion.id;
-              return (
-                <button
-                  key={region.id}
-                  type="button"
-                  style={{ top: region.coords.top, left: region.coords.left }}
-                  className={`world-node ${isActive ? 'world-node--active' : ''}`}
-                  onClick={() => setActiveRegionId(region.id)}
-                  aria-label={region.name}
-                  aria-pressed={isActive}
-                >
-                  <span className="world-node__dot" aria-hidden="true" />
-                  <span className="world-node__label">{region.name}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="world-panel">
-            <h2 className="world-section__heading">{copy.worldHeading}</h2>
-            <p className="world-section__intro">{copy.worldIntro}</p>
-
-            <div className="world-list" role="tablist" aria-label="Global trade regions">
-              {copy.worldRegions.map((region) => {
-                const isActive = region.id === activeRegion.id;
-                return (
-                  <button
-                    key={region.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    className={`world-row ${isActive ? 'world-row--active' : ''}`}
-                    onClick={() => setActiveRegionId(region.id)}
-                  >
-                    <Globe size={16} className="world-row__icon" />
-                    <span>{region.name}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`${lang}-${activeRegion.id}`}
-                className="world-brief"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
-              >
-                <p className="world-brief__summary">{activeRegion.summary}</p>
-                <span className="world-brief__modes">{activeRegion.modes}</span>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+          </motion.div>
         </div>
       </motion.section>
 
-      {/* 4. Scroll-Scrubbed Journey Services Section */}
-      <JourneyServicesSection copy={copy} />
+      {/* 3. Minimal Interactive 3D Three.js Global Corridors Stage (hidden) */}
+      {showWorldSection && (
+        <section className="world-section" aria-label="Global reach from KSA">
+          <div className="container world-3d-grid">
+            <div className="world-3d-stage">
+              <Suspense fallback={<div className="world-globe-fallback" />}>
+                <GlobalCorridorGlobe activeRegionId="europe" lang={lang} />
+              </Suspense>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 4. Terminal at Sunrise Live 3D WebGL Journey (opacity-only so sticky stays intact) */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
+      >
+        <JourneyServicesSection lang={lang} readyToMount={heroAssembled} />
+      </motion.div>
 
       {/* 5. Clients Logo Strip */}
-      <section className="clients-section">
+      <motion.section
+        className="clients-section"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.18 }}
+        transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
+      >
         <div className="container">
           <div className="clients-section__head">
             <h2 className="clients-section__heading">{copy.clientsHeading}</h2>
@@ -686,15 +549,26 @@ export default function Home() {
           </div>
 
           <div className="clients-grid">
-            {CLIENT_SLOTS.map((slot) => (
-              <div key={slot.id} className="client-slot">
+            {CLIENT_SLOTS.map((slot, idx) => (
+              <motion.div
+                key={slot.id}
+                className="client-slot"
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.45,
+                  delay: idx * 0.05,
+                  ease: EASE_OUT_EXPO,
+                }}
+              >
                 <MapPin size={16} className="client-slot__mark" aria-hidden="true" />
                 <span>{slot.label}</span>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* 6. Final CTA Section (Preserved) */}
       <motion.section

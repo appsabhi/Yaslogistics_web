@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YAS Logistics — One Shipment. Every Mile.</title>
+
+  <!-- Condensed display font + crisp body font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ======================================================================
+       1. DESIGN TOKENS & BASE RESET
+       Color grade: warm golden-hour amber vs. cool twilight blue & deep black
+       ====================================================================== */
+    :root {
+      --bg-void: #050910;
+      --bg-cool: #0b1929;
+      --bg-steel: #14283d;
+      --amber: #f59e0b;
+      --amber-glow: rgba(255, 168, 52, 0.36);
+      --cool-blue: #60a5fa;
+      --white: #f8fafc;
+      --muted: rgba(248, 250, 252, 0.72);
+      --glass-bg: rgba(8, 16, 28, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --font-display: 'Barlow Condensed', Impact, 'Arial Narrow', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-void);
+      color: var(--white);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: clip;
+      background-color: var(--bg-void);
+    }
+
+    /* ======================================================================
+       2. PINNED SCROLL TRACK & STICKY STAGE
+       ====================================================================== */
+    .journey-track {
+      position: relative;
+      height: 560vh; /* Total scroll length for 5 documentary chapters */
+      background-color: var(--bg-void);
+    }
+
+    .journey-stage {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background-color: var(--bg-void);
+      isolation: isolate;
+    }
+
+    /* ======================================================================
+       3. OPTIONAL VIDEO SCRUB LAYER (video/journey.mp4)
+       If present, scroll progress scrubs video.currentTime seamlessly.
+       ====================================================================== */
+    .video-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .video-layer.is-ready {
+      opacity: 1;
+    }
+
+    .video-layer video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ======================================================================
+       4. PHOTOGRAPHIC SCENES + CINEMATIC CSS FALLBACKS
+       ====================================================================== */
+    .scene {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      opacity: 0;
+      will-change: opacity, transform;
+      pointer-events: none;
+    }
+
+    .scene-bg {
+      position: absolute;
+      inset: -4%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      will-change: transform, filter;
+    }
+
+    .scene-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* Hide broken <img> cleanly so the cinematic CSS fallback shines through */
+    .scene-bg img.is-missing {
+      opacity: 0;
+    }
+
+    /* Scene 1: Dawn at Container Terminal (amber horizon + cool steel haze) */
+    .scene--terminal .scene-bg {
+      background:
+        radial-gradient(ellipse at 25% 72%, rgba(255, 148, 42, 0.55) 0%, transparent 52%),
+        radial-gradient(ellipse at 75% 30%, rgba(45, 98, 152, 0.48) 0%, transparent 58%),
+        linear-gradient(180deg, #0b1828 0%, #1d2f45 48%, #4d3527 80%, #090d14 100%);
+    }
+
+    /* Scene 2: Highway at Golden Hour */
+    .scene--highway .scene-bg {
+      background:
+        radial-gradient(circle at 78% 42%, rgba(255, 174, 66, 0.72) 0%, rgba(234, 88, 12, 0.28) 28%, transparent 58%),
+        linear-gradient(180deg, #102033 0%, #3d3340 42%, #b45309 68%, #121216 100%);
+    }
+
+    /* Scene 3A: Aerial Top-Down Road */
+    .scene--aerial .scene-bg {
+      background:
+        linear-gradient(90deg, #0d1b24 0%, #1a2d36 38%, #0a1016 40%, #182028 50%, #0a1016 60%, #1a2d36 62%, #0d1b24 100%),
+        linear-gradient(180deg, #0c1722, #162430);
+    }
+
+    /* Scene 3B: Cargo Ship at Sea */
+    .scene--ship .scene-bg {
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(255, 255, 255, 0.22) 0%, transparent 32%),
+        radial-gradient(ellipse at 20% 25%, rgba(56, 189, 248, 0.28) 0%, transparent 50%),
+        linear-gradient(180deg, #041322 0%, #072947 45%, #0c446b 75%, #041526 100%);
+    }
+
+    /* Scene 4: Airport Apron at Night (floodlights + wet tarmac reflections) */
+    .scene--airport .scene-bg {
+      background:
+        radial-gradient(ellipse at 65% 28%, rgba(186, 224, 255, 0.46) 0%, transparent 42%),
+        radial-gradient(ellipse at 32% 78%, rgba(251, 191, 36, 0.34) 0%, transparent 46%),
+        linear-gradient(180deg, #030712 0%, #0c1a2e 56%, #1b2838 78%, #05080f 100%);
+    }
+
+    /* Scene 5: Final Sunrise Shot */
+    .scene--sunrise .scene-bg {
+      background:
+        radial-gradient(ellipse at 50% 62%, rgba(255, 190, 92, 0.78) 0%, rgba(245, 118, 22, 0.38) 32%, transparent 62%),
+        linear-gradient(180deg, #091728 0%, #2b334f 38%, #c2651f 68%, #10141c 100%);
+    }
+
+    /* Color grading & vignette */
+    .scene-grade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(5, 9, 16, 0.55) 0%, rgba(5, 9, 16, 0.08) 42%, rgba(5, 9, 16, 0.74) 100%),
+        radial-gradient(circle at center, transparent 48%, rgba(3, 6, 12, 0.68) 100%);
+    }
+
+    /* Volumetric light beam & subtle lens flare */
+    .volumetric-light {
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 65vw;
+      height: 120vh;
+      background: conic-gradient(
+        from 215deg at 80% 10%,
+        transparent 0deg,
+        rgba(255, 186, 82, 0.14) 18deg,
+        rgba(255, 220, 150, 0.06) 32deg,
+        transparent 52deg
+      );
+      filter: blur(22px);
+      pointer-events: none;
+      z-index: 6;
+      mix-blend-mode: screen;
+      will-change: opacity, transform;
+    }
+
+    .lens-flare {
+      position: absolute;
+      top: 22%;
+      right: 18%;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 232, 184, 0.34) 0%, rgba(255, 162, 54, 0.12) 35%, transparent 70%);
+      filter: blur(6px);
+      pointer-events: none;
+      z-index: 6;
+      mix-blend-mode: screen;
+      will-change: opacity, transform;
+    }
+
+    /* Wet tarmac reflection sheen (Scene 4) */
+    .tarmac-sheen {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 28%;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(148, 197, 255, 0.08) 40%,
+        rgba(251, 191, 36, 0.1) 100%
+      );
+      backdrop-filter: blur(2px);
+      pointer-events: none;
+    }
+
+    /* ======================================================================
+       5. OVERSIZED CONDENSED HEADLINES (PARTLY BEHIND VEHICLES)
+       ====================================================================== */
+    .headline-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6vw;
+      z-index: 3; /* Behind foreground transparent truck (z-index: 4) */
+      pointer-events: none;
+    }
+
+    .display-title {
+      font-family: var(--font-display);
+      font-size: clamp(4.2rem, 13.5vw, 13rem);
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      will-change: transform, opacity;
+    }
+
+    .display-title--amber {
+      color: #ffcf86;
+    }
+
+    /* Foreground Transparent Vehicle Layer (Sits IN FRONT of the headline!) */
+    .vehicle-foreground {
+      position: absolute;
+      bottom: 8%;
+      left: 50%;
+      width: min(72vw, 760px);
+      transform: translateX(-50%);
+      z-index: 4; /* Overlaps the condensed headline for real parallax depth */
+      pointer-events: none;
+      will-change: transform, filter, opacity;
+    }
+
+    .vehicle-foreground img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.72));
+    }
+
+    /* Subtle motion blur trail helper for fast highway pass */
+    .vehicle-foreground.is-moving img {
+      filter: drop-shadow(-18px 24px 28px rgba(0, 0, 0, 0.72));
+    }
+
+    /* ======================================================================
+       6. FILM GRAIN OVERLAY
+       ====================================================================== */
+    .film-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      opacity: 0.065;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ======================================================================
+       7. GLASS-STYLE SERVICE PANELS (SLIDE IN PER STAGE)
+       ====================================================================== */
+    .hud-panel {
+      position: absolute;
+      bottom: clamp(1.5rem, 4vw, 3.25rem);
+      left: clamp(1.25rem, 4vw, 3.5rem);
+      z-index: 9;
+      width: min(92vw, 420px);
+      padding: 1.35rem 1.5rem;
+      border-radius: 12px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.48);
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .hud-panel.is-active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .hud-panel__kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      margin-bottom: 0.45rem;
+    }
+
+    .hud-panel__title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .hud-panel__desc {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .hud-panel__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .hud-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.28rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--white);
+    }
+
+    /* ======================================================================
+       8. PROGRESS BAR, BRAND TAG & SCROLL HINT
+       ====================================================================== */
+    .stage-topbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem clamp(1.25rem, 4vw, 3.5rem);
+      pointer-events: none;
+    }
+
+    .stage-brand {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .stage-counter {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .progress-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #60a5fa, #f59e0b, #fbbf24);
+      transform-origin: left;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      right: clamp(1.25rem, 4vw, 3.5rem);
+      bottom: clamp(1.5rem, 4vw, 3.25rem);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82);
+      transition: opacity 0.4s ease;
+    }
+
+    .scroll-hint.is-hidden {
+      opacity: 0;
+    }
+
+    .scroll-hint__line {
+      width: 34px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.75);
+      transform-origin: left;
+      animation: hintPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { transform: scaleX(0.4); opacity: 0.5; }
+      50% { transform: scaleX(1); opacity: 1; }
+    }
+
+    /* Final Sunrise Headline Overlay (centered, uncluttered) */
+    .final-headline {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(22px);
+      pointer-events: none;
+    }
+
+    .final-headline__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7.6vw, 6.8rem);
+      font-weight: 800;
+      line-height: 0.94;
+      text-transform: uppercase;
+      max-width: 15ch;
+      text-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .final-headline__cta {
+      margin-top: 1.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 6px;
+      background: #f59e0b;
+      color: #07101c;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      pointer-events: auto;
+    }
+
+    /* ======================================================================
+       9. RESPONSIVE & REDUCED MOTION
+       ====================================================================== */
+    @media (max-width: 768px) {
+      .journey-track {
+        height: 460vh;
+      }
+
+      .vehicle-foreground {
+        width: 92vw;
+        bottom: 24%;
+      }
+
+      .hud-panel {
+        left: 1rem;
+        right: 1rem;
+        width: auto;
+        bottom: 1.25rem;
+        padding: 1.1rem 1.2rem;
+      }
+
+      .scroll-hint {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .journey-track {
+        height: auto;
+      }
+
+      .journey-stage {
+        position: relative;
+        height: auto;
+      }
+
+      .scene {
+        position: relative;
+        opacity: 1 !important;
+        min-height: 80vh;
+      }
+
+      .hud-panel,
+      .final-headline {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .scroll-hint,
+      .progress-rail {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN PINNED SCROLL-DRIVEN JOURNEY SECTION
+       ====================================================================== -->
+  <section class="journey-track" id="journeyTrack" aria-label="One Shipment Journey">
+    <div class="journey-stage" id="journeyStage">
+
+      <!-- Optional Video Scrub Layer (plays when video/journey.mp4 is available) -->
+      <div class="video-layer" id="videoLayer" aria-hidden="true">
+        <video
+          id="journeyVideo"
+          src="video/journey.mp4"
+          muted
+          playsinline
+          preload="metadata"
+        ></video>
+      </div>
+
+      <!-- Minimal Top Brand & Chapter Counter -->
+      <div class="stage-topbar">
+        <span class="stage-brand">YAS Logistics</span>
+        <span class="stage-counter" id="stageCounter">01 / 05</span>
+      </div>
+
+      <!-- Volumetric Light & Subtle Lens Flare -->
+      <div class="volumetric-light" id="volLight" aria-hidden="true"></div>
+      <div class="lens-flare" id="lensFlare" aria-hidden="true"></div>
+
+      <!-- SCENE 1: Dawn at a Container Terminal -->
+      <div class="scene scene--terminal" data-scene="0">
+        <div class="scene-bg">
+          <img
+            src="images/terminal.jpg"
+            alt="Dawn at a container terminal with reach stacker lifting a shipping container"
+            loading="eager"
+            decoding="async"
+            onerror="this.classList.add('is-missing')"
+          />
+        </div>
+        <div class="scene-grade"></div>
+        <div class="headline-wrap">
+          <h2 class="display-title">Dawn<br />Lift-Off</h2>
+        </div>
+      </div>
+
+      <!-- SCENE 2: Loaded on Truck -> Highway at Golden Hour (Headline BEHIND Truck!) -->
+      <div class="scene scene--highway" data-scene="1">
+        <div class="scene-bg">
+          <img
+            src="images/highway.jpg"
+            alt="Heavy freight highway at golden hour"
+            loading="lazy"
+            decoding="async"
+            onerror="this.classList.add('is-missing')"
+          />
+        </div>
+        <div class="scene-grade"></div>
+        <div class="headline-wrap">
+          <h2 class="display-title display-title--amber">Road<br />Command</h2>
+        </div>
+        <div class="vehicle-foreground" id="truckForeground" aria-hidden="true">
+          <img
+            src="images/truck.png"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            onerror="this.style.display='none'"
+          />
+        </div>
+      </div>
+
+      <!-- SCENE 3A: Aerial Top-Down View of Truck on Road -->
+      <div class="scene scene--aerial" data-scene="2">
+        <div class="scene-bg">
+          <img
+            src="images/aerial-road.jpg"
+            alt="Aerial top-down view of a container truck on a highway"
+            loading="lazy"
+            decoding="async"
+            onerror="this.classList.add('is-missing')"
+          />
+        </div>
+        <div class="scene-grade"></div>
+        <div class="headline-wrap">
+          <h2 class="display-title">Every<br />Corridor</h2>
+        </div>
+      </div>
+
+      <!-- SCENE 3B: Cargo Ship at Sea with Colorful Containers & White Wake -->
+      <div class="scene scene--ship" data-scene="3">
+        <div class="scene-bg">
+          <img
+            src="images/ship.jpg"
+            alt="Container cargo ship at sea with colorful containers and white wake"
+            loading="lazy"
+            decoding="async"
+            onerror="this.classList.add('is-missing')"
+          />
+        </div>
+        <div class="scene-grade"></div>
+        <div class="headline-wrap">
+          <h2 class="display-title">Open<br />Ocean</h2>
+        </div>
+      </div>
+
+      <!-- SCENE 4: Airport Apron at Night Under Floodlights -->
+      <div class="scene scene--airport" data-scene="4">
+        <div class="scene-bg">
+          <img
+            src="images/airport.jpg"
+            alt="Cargo plane being loaded on a wet airport apron under floodlights at night"
+            loading="lazy"
+            decoding="async"
+            onerror="this.classList.add('is-missing')"
+          />
+        </div>
+        <div class="tarmac-sheen"></div>
+        <div class="scene-grade"></div>
+        <div class="headline-wrap">
+          <h2 class="display-title">Night<br />Flight</h2>
+        </div>
+      </div>
+
+      <!-- SCENE 5: Final Sunrise Shot -->
+      <div class="scene scene--sunrise" data-scene="5">
+        <div class="scene-bg">
+          <img
+            src="images/sunrise.jpg"
+            alt="Delivered shipping container bathed in sunrise light"
+            loading="lazy"
+            decoding="async"
+            onerror="this.classList.add('is-missing')"
+          />
+        </div>
+        <div class="scene-grade"></div>
+      </div>
+
+      <!-- Final Centered Headline (Scene 5) -->
+      <div class="final-headline" id="finalHeadline">
+        <h1 class="final-headline__title">Logistics that works as hard as you do.</h1>
+        <a href="#contact" class="final-headline__cta">Start Your Shipment</a>
+      </div>
+
+      <!-- Film Grain Texture Overlay -->
+      <div class="film-grain" aria-hidden="true"></div>
+
+      <!-- Glass-Style Service Panels (one active per chapter) -->
+      <aside class="hud-panel" id="panel0" aria-live="polite">
+        <span class="hud-panel__kicker">01 · Terminal &amp; Customs</span>
+        <h3 class="hud-panel__title">Customs Brokerage &amp; Project Cargo</h3>
+        <p class="hud-panel__desc">
+          Heavy-lift terminal handling, structured customs clearance, and regulatory filing from the
+          first reach-stacker lift.
+        </p>
+        <div class="hud-panel__tags">
+          <span class="hud-tag">Customs Brokerage</span>
+          <span class="hud-tag">Project Cargo</span>
+        </div>
+      </aside>
+
+      <aside class="hud-panel" id="panel1">
+        <span class="hud-panel__kicker">02 · Golden Hour Dispatch</span>
+        <h3 class="hud-panel__title">Road Transport</h3>
+        <p class="hud-panel__desc">
+          Dedicated highway fleets moving containerized and oversized freight safely across regional
+          and national corridors.
+        </p>
+        <div class="hud-panel__tags">
+          <span class="hud-tag">Road Transport</span>
+          <span class="hud-tag">Warehousing &amp; 3PL</span>
+        </div>
+      </aside>
+
+      <aside class="hud-panel" id="panel2">
+        <span class="hud-panel__kicker">03 · Sea &amp; Global Transit</span>
+        <h3 class="hud-panel__title">Ocean Freight</h3>
+        <p class="hud-panel__desc">
+          Full-container and consolidated maritime shipping connecting global manufacturing hubs with
+          reliable port-to-port routing.
+        </p>
+        <div class="hud-panel__tags">
+          <span class="hud-tag">Ocean Freight</span>
+          <span class="hud-tag">Warehousing &amp; 3PL</span>
+        </div>
+      </aside>
+
+      <aside class="hud-panel" id="panel3">
+        <span class="hud-panel__kicker">04 · Night Operations</span>
+        <h3 class="hud-panel__title">Air Freight</h3>
+        <p class="hud-panel__desc">
+          Priority air cargo loading under 24/7 apron operations for time-critical shipments across
+          international gateways.
+        </p>
+        <div class="hud-panel__tags">
+          <span class="hud-tag">Air Freight</span>
+          <span class="hud-tag">Customs Brokerage</span>
+        </div>
+      </aside>
+
+      <!-- Scroll Hint at Start -->
+      <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+        <span class="scroll-hint__line"></span>
+        <span>Scroll to Follow</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       10. SMOOTH rAF SCROLL ENGINE + OPTIONAL VIDEO SCRUBBER
+       ====================================================================== -->
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) return;
+
+      const track = document.getElementById('journeyTrack');
+      const scenes = Array.from(document.querySelectorAll('.scene'));
+      const truckFg = document.getElementById('truckForeground');
+      const volLight = document.getElementById('volLight');
+      const lensFlare = document.getElementById('lensFlare');
+      const finalHeadline = document.getElementById('finalHeadline');
+      const progressFill = document.getElementById('progressFill');
+      const stageCounter = document.getElementById('stageCounter');
+      const scrollHint = document.getElementById('scrollHint');
+      const panels = [
+        document.getElementById('panel0'),
+        document.getElementById('panel1'),
+        document.getElementById('panel2'),
+        document.getElementById('panel3'),
+      ];
+
+      // Optional Video Scrubbing Setup
+      const videoLayer = document.getElementById('videoLayer');
+      const video = document.getElementById('journeyVideo');
+      let videoReady = false;
+
+      if (video) {
+        video.addEventListener('loadedmetadata', () => {
+          if (video.duration && isFinite(video.duration)) {
+            videoReady = true;
+            videoLayer.classList.add('is-ready');
+          }
+        });
+        video.addEventListener('error', () => {
+          videoReady = false;
+        });
+      }
+
+      const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+
+      // Smooth fade window helper: fades in [inStart..inEnd], holds, fades out [outStart..outEnd]
+      function windowAlpha(p, inStart, inEnd, outStart, outEnd) {
+        if (p < inStart || p > outEnd) return 0;
+        if (p < inEnd) return (p - inStart) / (inEnd - inStart);
+        if (p > outStart) return (outEnd - p) / (outEnd - outStart);
+        return 1;
+      }
+
+      let currentP = 0;
+      let targetP = 0;
+
+      function updateTargetProgress() {
+        const rect = track.getBoundingClientRect();
+        const maxScroll = track.offsetHeight - window.innerHeight;
+        targetP = maxScroll > 0 ? clamp(-rect.top / maxScroll, 0, 1) : 0;
+      }
+
+      window.addEventListener('scroll', updateTargetProgress, { passive: true });
+      window.addEventListener('resize', updateTargetProgress);
+      updateTargetProgress();
+
+      function render() {
+        // Eased damping for silky documentary camera motion
+        currentP = lerp(currentP, targetP, 0.085);
+        const p = currentP;
+
+        // Progress bar & scroll hint
+        progressFill.style.width = `${(p * 100).toFixed(2)}%`;
+        scrollHint.classList.toggle('is-hidden', p > 0.04);
+
+        // If optional video/journey.mp4 loaded, scrub currentTime directly
+        if (videoReady && video.duration) {
+          const desiredTime = p * video.duration;
+          if (Math.abs(video.currentTime - desiredTime) > 0.03) {
+            video.currentTime = desiredTime;
+          }
+        }
+
+        // Scene crossfade windows (0..1)
+        const weights = [
+          windowAlpha(p, -0.1, 0.0, 0.16, 0.24),  // 0: Terminal dawn
+          windowAlpha(p, 0.15, 0.23, 0.36, 0.44), // 1: Highway + truck
+          windowAlpha(p, 0.35, 0.42, 0.50, 0.57), // 2: Aerial road
+          windowAlpha(p, 0.49, 0.56, 0.65, 0.72), // 3: Cargo ship at sea
+          windowAlpha(p, 0.64, 0.71, 0.81, 0.87), // 4: Airport apron at night
+          windowAlpha(p, 0.80, 0.88, 1.1, 1.2),   // 5: Final sunrise
+        ];
+
+        scenes.forEach((scene, i) => {
+          const w = weights[i];
+          scene.style.opacity = videoReady ? 0 : w.toFixed(3);
+          const bg = scene.querySelector('.scene-bg');
+          const title = scene.querySelector('.display-title');
+          if (bg) {
+            // Subtle documentary push-in zoom + parallax shift
+            const scale = lerp(1.02, 1.11, p);
+            const yShift = lerp(1.5, -1.5, w);
+            bg.style.transform = `scale(${scale.toFixed(3)}) translate3d(0, ${yShift.toFixed(2)}%, 0)`;
+          }
+          if (title) {
+            const tx = lerp(3, -3, p);
+            const ty = lerp(18, -14, w);
+            title.style.transform = `translate3d(${tx.toFixed(2)}%, ${ty.toFixed(1)}px, 0)`;
+          }
+        });
+
+        // Foreground transparent truck parallax (slides across IN FRONT of "ROAD COMMAND")
+        if (truckFg) {
+          const tLocal = clamp((p - 0.16) / 0.26, 0, 1);
+          const truckX = lerp(-36, 26, tLocal);
+          const truckScale = lerp(0.95, 1.06, tLocal);
+          truckFg.style.transform = `translate3d(calc(-50% + ${truckX.toFixed(2)}%), 0, 0) scale(${truckScale.toFixed(3)})`;
+          truckFg.classList.toggle('is-moving', tLocal > 0.08 && tLocal < 0.92);
+        }
+
+        // Dynamic volumetric light & flare modulation
+        const warmGlow = Math.max(weights[0], weights[1], weights[5]);
+        volLight.style.opacity = (0.35 + warmGlow * 0.55).toFixed(3);
+        lensFlare.style.opacity = (warmGlow * 0.85).toFixed(3);
+        lensFlare.style.transform = `translate3d(${lerp(-20, 30, p).toFixed(1)}px, ${lerp(12, -16, p).toFixed(1)}px, 0)`;
+
+        // Final Sunrise Headline reveal
+        const finalW = clamp((p - 0.84) / 0.1, 0, 1);
+        finalHeadline.style.opacity = finalW.toFixed(3);
+        finalHeadline.style.transform = `translate3d(0, ${lerp(24, 0, finalW).toFixed(1)}px, 0)`;
+
+        // Active Glass Panel & Stage Counter
+        let activePanel = -1;
+        let counter = '01 / 05';
+        if (p < 0.2) {
+          activePanel = 0;
+          counter = '01 / 05';
+        } else if (p < 0.4) {
+          activePanel = 1;
+          counter = '02 / 05';
+        } else if (p < 0.68) {
+          activePanel = 2;
+          counter = '03 / 05';
+        } else if (p < 0.84) {
+          activePanel = 3;
+          counter = '04 / 05';
+        } else {
+          activePanel = -1;
+          counter = '05 / 05';
+        }
+
+        stageCounter.textContent = counter;
+        panels.forEach((panel, i) => {
+          panel.classList.toggle('is-active', i === activePanel);
+        });
+
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

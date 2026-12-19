@@ -2,8 +2,12 @@ import { createContext, useContext, useEffect, useState } from 'react';
 
 const LanguageContext = createContext(null);
 
+// Set to true to restore EN/AR switching and saved language preference.
+const ENABLE_MULTI_LANG = false;
+
 export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(() => {
+    if (!ENABLE_MULTI_LANG) return 'en';
     try {
       const saved = localStorage.getItem('yas_lang');
       return saved === 'ar' ? 'ar' : 'en';
