@@ -1,0 +1,210 @@
+/* ==========================================================================
+   YAS Logistics KSA — Mission & Vision Section
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Section
+   -------------------------------------------------------------------------- */
+.mv {
+  position: relative;
+  background-color: var(--color-white);
+  padding-block: clamp(6rem, 10vw, 8rem);
+  overflow: hidden;
+}
+
+.mv .container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: var(--container-padding);
+}
+
+.mv__head {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.mv__label {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-deep-green);
+  margin-bottom: var(--space-3);
+}
+
+.mv__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+}
+
+/* Title lines - navy + green */
+.mv__title-line {
+  display: block;
+}
+.mv__title-line--navy { color: var(--color-navy); }
+.mv__title-line--green { color: var(--color-deep-green); }
+
+/* --------------------------------------------------------------------------
+   Body: asymmetric panels
+   -------------------------------------------------------------------------- */
+.mv__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 0;
+  align-items: stretch;
+}
+
+.mv__panel {
+  position: relative;
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3.5rem);
+  min-height: clamp(22rem, 34vw, 30rem);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mv__panel--mission {
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.mv__panel--vision {
+  background: var(--color-surface-subtle);
+  color: var(--color-navy);
+}
+
+/* --------------------------------------------------------------------------
+   Background numbers
+   -------------------------------------------------------------------------- */
+.mv__bgnum {
+  position: absolute;
+  top: -0.5rem;
+  left: 1rem;
+  font-family: var(--font-heading);
+  font-size: clamp(9rem, 22vw, 18rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.mv__bgnum--mission {
+  color: rgba(255, 255, 255, 0.06);
+}
+
+.mv__bgnum--vision {
+  color: rgba(7, 26, 46, 0.05);
+}
+
+/* --------------------------------------------------------------------------
+   Panel inner content (above background number)
+   -------------------------------------------------------------------------- */
+.mv__panel-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  justify-content: center;
+}
+
+.mv__panel-label {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mv__panel--mission .mv__panel-label { color: var(--color-bright-green); }
+.mv__panel--vision .mv__panel-label { color: var(--color-deep-green); }
+
+.mv__panel-heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.mv__panel--mission .mv__panel-heading { color: var(--color-white); }
+.mv__panel--vision .mv__panel-heading { color: var(--color-navy); }
+
+.mv__panel-text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.96rem, 1.1vw, 1.08rem);
+  line-height: 1.7;
+  max-width: 34ch;
+}
+
+.mv__panel--mission .mv__panel-text { color: rgba(255, 255, 255, 0.82); }
+.mv__panel--vision .mv__panel-text { color: var(--color-text-secondary); }
+
+/* --------------------------------------------------------------------------
+   Connecting line
+   -------------------------------------------------------------------------- */
+.mv__line {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Horizontal line (desktop, full width across panels) */
+.mv__line--h {
+  top: 50%;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 2px;
+  transform: translateY(-50%);
+  display: block;
+}
+
+/* Vertical line (mobile, full height) */
+.mv__line--v {
+  display: none;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+/* --------------------------------------------------------------------------
+   Mobile: stack panels vertically, vertical line
+   -------------------------------------------------------------------------- */
+@media (max-width: 820px) {
+  .mv__body {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .mv__panel--mission,
+  .mv__panel--vision {
+    min-height: auto;
+  }
+
+  .mv__line--h { display: none; }
+  .mv__line--v { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion: remove clip-path animations
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .mv__panel { clip-path: none !important; }
+  .mv__panel-inner { gap: var(--space-4); }
+}

@@ -43,9 +43,10 @@
   align-items: center;
   justify-content: center;
   background-color: var(--color-white);
-  margin-top: -7px;
+  margin-top: -6px;
   padding: 6px 24px 10px;
   border-radius: 0 0 18px 18px;
+  box-shadow: 0 -4px 0 0 var(--color-white);
   flex-shrink: 0;
 }
 
@@ -53,9 +54,9 @@
 .navbar-wing::after {
   content: '';
   position: absolute;
-  top: 0;
+  top: -4px;
   width: 16px;
-  height: 16px;
+  height: 20px;
   pointer-events: none;
 }
 
@@ -355,12 +356,22 @@
 }
 
 @media (max-width: 1180px) {
+  .navbar-deck {
+    gap: var(--space-2);
+    padding: 6px 10px;
+  }
+
   .navbar-link {
     padding: 7px 11px;
   }
 
   .navbar-wing {
-    padding: 6px 18px 8px;
+    padding: 6px 16px 8px;
+  }
+
+  .navbar-cta {
+    padding: 10px 16px;
+    font-size: var(--text-xs);
   }
 }
 
@@ -386,6 +397,65 @@
   .navbar-wing {
     padding: 5px 16px 8px;
     border-radius: 0 0 14px 14px;
+  }
+
+  /* Elevated open-menu header: transparent official logo on navy (no white box) + minimal close button */
+  .navbar-wrap--menu-open {
+    padding-top: 0;
+  }
+
+  .navbar-wrap--menu-open .navbar-deck {
+    padding: 16px var(--container-padding);
+    min-height: 100px;
+    border-bottom: none;
+  }
+
+  .navbar-wrap--menu-open .navbar-wing {
+    grid-column: 1;
+    justify-self: start;
+    align-self: center;
+    margin-top: 0;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .navbar-wrap--menu-open .navbar-wing::before,
+  .navbar-wrap--menu-open .navbar-wing::after {
+    display: none;
+  }
+
+  .navbar-wrap--menu-open .navbar-logo {
+    height: 84px;
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.48));
+  }
+
+  .navbar-wrap--menu-open .navbar-right {
+    align-self: center;
+  }
+
+  .navbar-wrap--menu-open .navbar-toggle {
+    background: transparent;
+    border: 1px solid rgba(139, 209, 109, 0.45);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+  }
+
+  .navbar-wrap--menu-open .navbar-toggle:hover {
+    background-color: var(--color-deep-green);
+    border-color: var(--color-light-green);
+  }
+
+  .navbar-drawer {
+    padding-top: 136px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-wrap {
+    padding-top: 8px;
   }
 }
 

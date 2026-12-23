@@ -44,8 +44,14 @@ export default function Navbar() {
     };
   }, [isMenuOpen]);
 
+  const usesFramedHero = pathname === '/' || pathname === '/about';
+
   return (
-    <header className={`navbar-wrap ${pathname !== '/' ? 'navbar-wrap--solid' : ''}`}>
+    <header
+      className={`navbar-wrap ${!usesFramedHero ? 'navbar-wrap--solid' : ''} ${
+        isMenuOpen ? 'navbar-wrap--menu-open' : ''
+      }`}
+    >
       <div className="container">
         <div className="navbar-deck">
           {/* Left: Navigation Track (No Dot) */}

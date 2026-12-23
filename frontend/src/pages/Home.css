@@ -67,26 +67,27 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 45%;
-  opacity: 0.78;
+  /* Frame airplane (upper-center), ship (left), and truck cab (right) clearly */
+  object-position: 62% 38%;
+  opacity: 0.9;
 }
 
-/* Sophisticated controlled navy overlay for high text contrast */
+/* Sophisticated controlled navy overlay: protects left text while keeping truck, ship & plane vivid */
 .k-hero__vignette {
   position: absolute;
   inset: 0;
   background:
     linear-gradient(
       95deg,
-      rgba(7, 26, 46, 0.94) 0%,
-      rgba(7, 26, 46, 0.76) 46%,
-      rgba(7, 26, 46, 0.24) 100%
+      rgba(7, 26, 46, 0.92) 0%,
+      rgba(7, 26, 46, 0.68) 42%,
+      rgba(7, 26, 46, 0.08) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(7, 26, 46, 0.62) 0%,
-      rgba(7, 26, 46, 0.08) 38%,
-      rgba(7, 26, 46, 0.88) 100%
+      rgba(7, 26, 46, 0.34) 0%,
+      rgba(7, 26, 46, 0.02) 40%,
+      rgba(7, 26, 46, 0.72) 100%
     );
 }
 
@@ -462,9 +463,10 @@
 .ts-hero {
   position: absolute;
   inset-inline-start: 5vw;
+  inset-inline-end: 5vw;
   top: clamp(10vh, 13vh, 16vh);
-  max-width: min(760px, 88vw);
-  padding-inline-start: clamp(1rem, 1.8vw, 1.5rem);
+  max-width: 760px;
+  padding-inline-start: clamp(0.85rem, 1.8vw, 1.5rem);
   border-inline-start: 3px solid var(--color-bright-green);
   z-index: 5;
   text-align: start;
@@ -474,18 +476,19 @@
 .ts-hero h2 {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(2.35rem, 5.4vw, 4.9rem);
+  font-size: clamp(1.85rem, 5.4vw, 4.9rem);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: 1.04;
   letter-spacing: -0.02em;
   color: var(--color-white);
   text-shadow: 0 6px 36px rgba(7, 26, 46, 0.48);
+  overflow-wrap: break-word;
 }
 
 .ts-hero p {
-  margin: clamp(14px, 1.8vw, 20px) 0 0;
+  margin: clamp(12px, 1.8vw, 20px) 0 0;
   font-family: var(--font-body);
-  font-size: clamp(0.95rem, 1.1vw, 1.0625rem);
+  font-size: clamp(0.875rem, 1.1vw, 1.0625rem);
   font-weight: 400;
   line-height: 1.55;
   max-width: 42ch;
@@ -534,19 +537,19 @@
 .ts-panel b {
   display: block;
   font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 2.9vw, 2.45rem);
+  font-size: clamp(1.38rem, 2.9vw, 2.45rem);
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.06;
   letter-spacing: -0.015em;
   color: var(--color-white);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .ts-panel p {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: clamp(0.86rem, 1.05vw, 0.96rem);
+  line-height: 1.58;
   max-width: 38ch;
   color: rgba(255, 255, 255, 0.86);
 }
@@ -573,18 +576,20 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(1.4rem, 2.5vw, 2.2rem);
+  max-width: min(980px, 92vw);
+  gap: clamp(1.25rem, 2.5vw, 2.2rem);
 }
 
 .ts-final h2 {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(2.6rem, 6.8vw, 6rem);
+  font-size: clamp(1.95rem, 6.8vw, 6rem);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: 1.04;
   letter-spacing: -0.025em;
   color: var(--color-white);
   text-shadow: 0 10px 56px rgba(5, 16, 30, 0.7);
+  overflow-wrap: break-word;
 }
 
 .ts-final .ts-outline {
@@ -707,18 +712,6 @@
 /* Disabled animated SVG feTurbulence grain over WebGL for smooth 60fps scrolling */
 .ts-grain {
   display: none;
-}
-
-@keyframes tsGrain {
-  25% {
-    transform: translate(-3%, 2%);
-  }
-  50% {
-    transform: translate(2%, -3%);
-  }
-  75% {
-    transform: translate(-2%, -1%);
-  }
 }
 
 .ts-hint {
@@ -891,7 +884,6 @@
    Responsive Breakpoints (1440px, 1280px, 768px, 390px, 360px)
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
-  .intro-section__grid,
   .portal-section__grid {
     grid-template-columns: 1fr;
   }
@@ -915,6 +907,7 @@
   .k-hero,
   .k-hero__layer {
     min-height: calc(100vh - 16px);
+    min-height: calc(100svh - 16px);
   }
 
   .k-hero {
@@ -925,8 +918,8 @@
     padding-top: 112px;
   }
 
-  .intro-points {
-    grid-template-columns: 1fr;
+  .k-hero__photo {
+    object-position: 70% 42%;
   }
 }
 
@@ -934,27 +927,45 @@
   .clients-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+}
 
-  .world-node__label {
-    font-size: 0.62rem;
+@media (max-width: 430px) {
+  .portal-section__actions .btn {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .portal-section__actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 
 @media (max-width: 390px) {
   .k-hero__title {
-    font-size: 2.35rem;
+    font-size: clamp(2rem, 9.2vw, 2.35rem);
   }
 
-  .k-hero__actions,
-  .portal-section__actions {
+  .k-hero__actions {
     flex-direction: column;
     align-items: stretch;
     width: 100%;
   }
 
-  .k-hero__actions .btn,
-  .portal-section__actions .btn {
+  .k-hero__actions .btn {
     width: 100%;
     min-width: 0;
+  }
+
+  .ts-final__btn-label {
+    padding: 0.85rem 1.35rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .clients-grid {
+    grid-template-columns: 1fr;
   }
 }

@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Urbanist:wght@300;700&display=swap');
+
+.yas-approach {
+  color: #0a1a30;
+  background: #fff;
+  font: 16px/1.7 Inter, sans-serif;
+}
+
+.yas-approach *,
+.yas-approach *::before,
+.yas-approach *::after {
+  box-sizing: border-box;
+}
+
+.yas-approach h1,
+.yas-approach h2,
+.yas-approach h3 {
+  font-family: Urbanist, sans-serif;
+  line-height: 1;
+}
+
+.yas-approach__header {
+  max-width: 1100px;
+  margin: auto;
+  padding: 80px 24px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.yas-approach__header small {
+  color: #006b42;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.yas-approach__header h1 {
+  font-size: clamp(40px, 7vw, 76px);
+  margin: 16px 0 0;
+}
+
+.yas-approach__header h1 span,
+.yas-approach__closing span {
+  color: #006b42;
+  display: block;
+}
+
+.yas-approach__header > p {
+  max-width: 300px;
+  color: #55606c;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.yas-approach__track {
+  height: 340vh;
+  height: 340svh;
+}
+
+.yas-approach__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  background: #fff;
+}
+
+.yas-approach__stage {
+  position: relative;
+  width: min(1100px, 92vw, 150vh);
+  aspect-ratio: 656 / 277;
+  margin-bottom: 6vh;
+}
+
+.yas-approach__sea {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: url('/images/yas-approach-sea.jpg') repeat;
+}
+
+.yas-approach__sea::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 90px #0a1a30aa;
+  pointer-events: none;
+}
+
+.yas-approach__boat {
+  position: absolute;
+  left: 4.5%;
+  top: 22.4%;
+  width: 91.2%;
+  will-change: transform;
+}
+
+.yas-approach__boat img {
+  display: block;
+  width: 100%;
+  position: relative;
+  filter: drop-shadow(0 12px 10px #0006);
+}
+
+.yas-approach__boat svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.yas-approach__boat path {
+  stroke-dasharray: 1;
+  will-change: stroke-dashoffset;
+}
+
+.yas-approach__wake {
+  position: absolute;
+  right: 96%;
+  top: 14%;
+  width: 70%;
+  height: 72%;
+  background: radial-gradient(ellipse at right, #fff9, #fff2 40%, transparent 70%);
+  clip-path: polygon(100% 36%, 0 0, 0 100%, 100% 64%);
+  opacity: 0.35;
+}
+
+.yas-approach__card {
+  position: absolute;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  width: 29%;
+  min-width: 230px;
+  background: #0a1a30;
+  border-radius: 2px 28px 2px 2px;
+  padding: 14px 18px;
+  color: #fff;
+  box-shadow: 0 14px 30px #0a1a3022;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.yas-approach__card.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.yas-approach__card small {
+  grid-row: 1 / 3;
+  color: #4fd18e;
+  font: 300 46px/1 Urbanist, sans-serif;
+}
+
+.yas-approach__card h3 {
+  font-size: 21px;
+  margin: 0 0 4px;
+}
+
+.yas-approach__card p {
+  color: #c3cede;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.yas-approach__card::after {
+  content: "";
+  position: absolute;
+  left: 32px;
+  bottom: 100%;
+  width: 2px;
+  height: clamp(20px, 5vw, 62px);
+  background: #4fd18e;
+}
+
+.yas-approach__card--1 {
+  left: 3.5%;
+  top: 84%;
+}
+
+.yas-approach__card--2 {
+  left: 42%;
+  top: -10%;
+}
+
+.yas-approach__card--2::after {
+  bottom: auto;
+  top: 100%;
+  height: clamp(10px, 2vw, 26px);
+}
+
+.yas-approach__card--3 {
+  right: 2%;
+  top: 82%;
+}
+
+.yas-approach__closing {
+  border-top: 1px solid #0a1a3022;
+  margin: 3vh 0 0;
+  width: min(1100px, 92vw);
+  padding: 3vh 24px 0;
+  font-size: clamp(22px, 3vw, 34px);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.yas-approach__closing span {
+  display: inline;
+}
+
+.yas-approach__closing.is-active {
+  opacity: 1;
+}
+
+@media (max-width: 700px) {
+  .yas-approach__pin {
+    gap: 12px;
+    max-height: 80vh;
+    justify-content: flex-start;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .yas-approach__stage {
+    width: 100%;
+    aspect-ratio: auto;
+    margin: 0;
+    display: grid;
+    justify-items: center;
+  }
+
+  .yas-approach__sea {
+    position: relative;
+    grid-row: 1;
+    width: 100%;
+    height: 56svh;
+  }
+
+  .yas-approach__boat {
+    width: 50svh;
+    left: calc(50% - 25svh);
+    top: calc(50% - 4.85svh);
+  }
+
+  .yas-approach__card,
+  .yas-approach__card--1,
+  .yas-approach__card--2,
+  .yas-approach__card--3 {
+    position: static;
+    grid-row: 2;
+    grid-column: 1;
+    width: 88%;
+    min-width: 0;
+    margin-top: -28px;
+    z-index: 1;
+    align-self: start;
+  }
+
+  .yas-approach__card::after {
+    display: none;
+  }
+
+  .yas-approach__closing {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yas-approach__card,
+  .yas-approach__closing {
+    transition: none;
+  }
+}

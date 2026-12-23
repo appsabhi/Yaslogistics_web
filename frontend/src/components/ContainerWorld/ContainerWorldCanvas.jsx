@@ -658,6 +658,7 @@ export default function ContainerWorldCanvas({ lang = 'en' }) {
     const onResize = () => {
       W = window.innerWidth;
       H = window.innerHeight;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, W < 700 ? 1.15 : 1.5));
       renderer.setSize(W, H, false);
       camera.aspect = W / H;
       camera.updateProjectionMatrix();
@@ -797,6 +798,15 @@ export default function ContainerWorldCanvas({ lang = 'en' }) {
       cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
+      scene.traverse((obj) => {
+        if (obj.geometry) {
+          obj.geometry.dispose();
+        }
+        if (obj.material) {
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          mats.forEach((m) => m && m.dispose());
+        }
+      });
       RIB.dispose();
       gT.dispose();
       renderer.dispose();

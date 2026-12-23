@@ -394,6 +394,9 @@ export default function Home() {
           src="/images/cargo-truck-driving-past-cargo-ship-airplane-sunset.jpg"
           alt=""
           className="k-hero__photo"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
         />
         <div className="k-hero__vignette" />
       </div>
@@ -506,6 +509,8 @@ export default function Home() {
               src="/images/international-container-cargo-ship-harborfreight-transportation-shipping-ai-generative.jpg"
               alt="International container ship docked at freight harbor"
               className="intro-photo"
+              loading="lazy"
+              decoding="async"
             />
           </motion.div>
         </div>
@@ -591,6 +596,7 @@ export default function Home() {
           </div>
         </div>
       </motion.section>
+
     </div>
   );
 }
