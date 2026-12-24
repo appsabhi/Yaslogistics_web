@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 import './AboutThreeContainerCTA.css';
 
 const IW = 1672;
@@ -27,6 +28,8 @@ const FACES = [
 ];
 
 export default function AboutThreeContainerCTA() {
+  const { lang } = useLanguage();
+  const ar = lang === 'ar';
   const trackRef = useRef(null);
   const canvasRef = useRef(null);
   const ctaRef = useRef(null);
@@ -192,17 +195,18 @@ void main(){gl_FragColor=vec4(texture2D(img,t).rgb*(1.-dim),1.);}`,
             aria-label="Open teal shipping container in warm sunlight"
           />
           <div ref={ctaRef} className="about-container-cta__content">
-            <p className="about-container-cta__eyebrow">INTERNATIONAL LOGISTICS</p>
+            <p className="about-container-cta__eyebrow">{ar ? 'الخدمات اللوجستية الدولية' : 'INTERNATIONAL LOGISTICS'}</p>
             <h2 id="about-container-cta-title" className="about-container-cta__heading">
-              <span>CONNECTING THE WORLD.</span>
-              <span>DELIVERING POSSIBILITIES.</span>
+              <span>{ar ? 'نربط العالم.' : 'CONNECTING THE WORLD.'}</span>
+              <span>{ar ? 'نقدم إمكانيات بلا حدود.' : 'DELIVERING POSSIBILITIES.'}</span>
             </h2>
             <p className="about-container-cta__description">
-              From origin to destination, we make international logistics simpler,
-              smarter and more reliable.
+              {ar
+                ? 'من نقطة الانطلاق إلى الوجهة، نجعل الخدمات اللوجستية الدولية أبسط وأذكى وأكثر موثوقية.'
+                : 'From origin to destination, we make international logistics simpler, smarter and more reliable.'}
             </p>
             <Link to="/contact" className="about-container-cta__button">
-              REQUEST A QUOTE →
+              {ar ? 'اطلب عرض سعر ←' : 'REQUEST A QUOTE →'}
             </Link>
           </div>
         </div>

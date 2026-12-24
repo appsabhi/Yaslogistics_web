@@ -21,8 +21,8 @@ const NAV_LABELS = {
   ],
 };
 
-// Set to true to re-enable the Arabic/English switcher in header and mobile drawer.
-const SHOW_LANG_SWITCH = false;
+// Existing Arabic/English switcher in header and mobile drawer.
+const SHOW_LANG_SWITCH = true;
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -44,7 +44,7 @@ export default function Navbar() {
     };
   }, [isMenuOpen]);
 
-  const usesFramedHero = pathname === '/' || pathname === '/about';
+  const usesFramedHero = pathname === '/' || pathname === '/about' || pathname === '/services';
 
   return (
     <header
@@ -146,6 +146,7 @@ export default function Navbar() {
                   className={({ isActive }) =>
                     `navbar-drawer__link ${isActive ? 'navbar-drawer__link--active' : ''}`
                   }
+                    onClick={() => setIsMenuOpen(false)}
                 >
                   <span>{item.label}</span>
                   <ArrowUpRight size={22} />
@@ -162,7 +163,11 @@ export default function Navbar() {
               </button>
             )}
 
-            <Link to="/contact" className="navbar-drawer__cta">
+            <Link
+              to="/contact"
+              className="navbar-drawer__cta"
+              onClick={() => setIsMenuOpen(false)}
+            >
               <span>{ctaLabel}</span>
               <ArrowUpRight size={18} />
             </Link>

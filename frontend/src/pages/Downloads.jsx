@@ -1,19 +1,19 @@
 import Button from '../components/Button';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Downloads() {
+  const { t } = useLanguage();
+
   return (
     <section className="page-shell">
       <div className="container">
         <div className="page-shell__inner animate-fade-up">
-          <span className="page-shell__eyebrow">Downloads</span>
-          <h1 className="page-shell__title">Resources & Documents</h1>
-          <p className="page-shell__description">
-            This page shell will connect to the Express and MySQL backend to serve company
-            profiles, brochures, and forms.
-          </p>
+          <span className="page-shell__eyebrow">{t('downloads.eyebrow')}</span>
+          <h1 className="page-shell__title">{t('downloads.title')}</h1>
+          <p className="page-shell__description">{t('downloads.description')}</p>
           <div className="page-shell__actions">
             <Button to="/contact" variant="primary" size="md">
-              Request Documents
+              {t('downloads.cta')}
             </Button>
           </div>
         </div>

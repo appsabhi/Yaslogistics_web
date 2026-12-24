@@ -1,23 +1,77 @@
-import Button from '../components/Button';
+import { useEffect, useState } from 'react';
+import ServicesJourney from '../components/ServicesJourney';
+import { useLanguage } from '../context/LanguageContext';
+import './Services.css';
 
 export default function Services() {
+  const { lang, t } = useLanguage();
+  const heading = t('services.heroHeading');
+  const [typedHeading, setTypedHeading] = useState('');
+  const [typingComplete, setTypingComplete] = useState(false);
+  const [descriptionVisible, setDescriptionVisible] = useState(false);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = 0;
+    let typingTimer;
+    let descriptionTimer;
+
+    if (reduceMotion || lang === 'ar') {
+      // Display Arabic headline intact so cursive ligatures never break mid-typing
+      setTypedHeading(heading);
+      setTypingComplete(true);
+      setDescriptionVisible(true);
+      return undefined;
+    }
+
+    setTypedHeading('');
+    setTypingComplete(false);
+    setDescriptionVisible(false);
+
+    typingTimer = window.setInterval(() => {
+      index += 1;
+      setTypedHeading(heading.slice(0, index));
+      if (index >= heading.length) {
+        window.clearInterval(typingTimer);
+        setTypingComplete(true);
+        descriptionTimer = window.setTimeout(() => setDescriptionVisible(true), 180);
+      }
+    }, 55);
+
+    return () => {
+      window.clearInterval(typingTimer);
+      window.clearTimeout(descriptionTimer);
+    };
+  }, [heading, lang]);
+
   return (
-    <section className="page-shell">
-      <div className="container">
-        <div className="page-shell__inner animate-fade-up">
-          <span className="page-shell__eyebrow">Services</span>
-          <h1 className="page-shell__title">Logistics & Supply Chain Services</h1>
-          <p className="page-shell__description">
-            This page shell is ready for freight, warehousing, customs clearance, and distribution
-            service details.
-          </p>
-          <div className="page-shell__actions">
-            <Button to="/downloads" variant="secondary" size="md">
-              View Downloads
-            </Button>
+    <>
+      <section className="services-hero-frame" aria-labelledby="services-hero-title">
+        <div className="services-hero">
+          <img
+            src="/images/services-cargo-hero.png"
+            alt=""
+            className="services-hero__background"
+            aria-hidden="true"
+            fetchPriority="high"
+          />
+          <div className="services-hero__overlay" aria-hidden="true" />
+          <div className="services-hero__content">
+            <div className="services-hero__card">
+              <p className="services-hero__eyebrow">{t('services.heroEyebrow')}</p>
+              <h1 id="services-hero-title" className="services-hero__heading">
+                {typedHeading}
+                {!typingComplete && <span className="services-hero__caret" aria-hidden="true" />}
+              </h1>
+              <p className={`services-hero__description${descriptionVisible ? ' is-visible' : ''}`}>
+                {t('services.heroDescription')}
+              </p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <ServicesJourney />
+    </>
   );
 }

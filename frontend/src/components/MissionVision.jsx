@@ -1,10 +1,13 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { useLanguage } from '../context/LanguageContext';
 import './MissionVision.css';
 
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1];
 
 export default function MissionVision() {
   const reduce = useReducedMotion();
+  const { lang } = useLanguage();
+  const ar = lang === 'ar';
 
   const fadeUp = (delay = 0) =>
     reduce
@@ -61,14 +64,14 @@ export default function MissionVision() {
       <div className="container">
         <div className="mv__head">
           <motion.p className="mv__label" {...fadeUp(0)}>
-            03 / OUR DIRECTION
+            {ar ? '03 / اتجاهنا' : '03 / OUR DIRECTION'}
           </motion.p>
           <h2 id="mv-title" className="mv__title">
             <motion.span className="mv__title-line mv__title-line--navy" {...fadeUp(0.1)}>
-              WHAT GUIDES
+              {ar ? 'ما يوجه' : 'WHAT GUIDES'}
             </motion.span>
             <motion.span className="mv__title-line mv__title-line--green" {...fadeUp(0.22)}>
-              OUR JOURNEY.
+              {ar ? 'رحلتنا.' : 'OUR JOURNEY.'}
             </motion.span>
           </h2>
         </div>
@@ -85,14 +88,15 @@ export default function MissionVision() {
             </motion.span>
             <div className="mv__panel-inner">
               <motion.span className="mv__panel-label" {...fadeUp(1.4)}>
-                OUR MISSION
+                {ar ? 'مهمتنا' : 'OUR MISSION'}
               </motion.span>
               <motion.h3 className="mv__panel-heading" {...fadeUp(1.5)}>
-                OUR MISSION
+                {ar ? 'مهمتنا' : 'OUR MISSION'}
               </motion.h3>
               <motion.p className="mv__panel-text" {...fadeUp(1.6)}>
-                To simplify international logistics through dependable freight solutions,
-                efficient coordination and a commitment to delivering value to our customers.
+                {ar
+                  ? 'تبسيط الخدمات اللوجستية الدولية من خلال حلول شحن موثوقة وتنسيق فعال والتزام بتقديم قيمة لعملائنا.'
+                  : 'To simplify international logistics through dependable freight solutions, efficient coordination and a commitment to delivering value to our customers.'}
               </motion.p>
             </div>
           </motion.div>
@@ -108,14 +112,15 @@ export default function MissionVision() {
             </motion.span>
             <div className="mv__panel-inner">
               <motion.span className="mv__panel-label" {...fadeUp(2.85)}>
-                OUR VISION
+                {ar ? 'رؤيتنا' : 'OUR VISION'}
               </motion.span>
               <motion.h3 className="mv__panel-heading" {...fadeUp(2.95)}>
-                OUR VISION
+                {ar ? 'رؤيتنا' : 'OUR VISION'}
               </motion.h3>
               <motion.p className="mv__panel-text" {...fadeUp(3.05)}>
-                To build lasting connections across global markets by becoming a trusted name
-                in international logistics and freight movement.
+                {ar
+                  ? 'بناء روابط دائمة عبر الأسواق العالمية من خلال أن نصبح اسمًا موثوقًا في الخدمات اللوجستية والشحن الدولي.'
+                  : 'To build lasting connections across global markets by becoming a trusted name in international logistics and freight movement.'}
               </motion.p>
             </div>
           </motion.div>

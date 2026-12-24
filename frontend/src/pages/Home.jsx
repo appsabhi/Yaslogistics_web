@@ -539,42 +539,6 @@ export default function Home() {
         <JourneyServicesSection lang={lang} readyToMount={heroAssembled} />
       </motion.div>
 
-      {/* 5. Clients Logo Strip */}
-      <motion.section
-        className="clients-section"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.18 }}
-        transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-      >
-        <div className="container">
-          <div className="clients-section__head">
-            <h2 className="clients-section__heading">{copy.clientsHeading}</h2>
-            <p className="clients-section__note">{copy.clientsNote}</p>
-          </div>
-
-          <div className="clients-grid">
-            {CLIENT_SLOTS.map((slot, idx) => (
-              <motion.div
-                key={slot.id}
-                className="client-slot"
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.45,
-                  delay: idx * 0.05,
-                  ease: EASE_OUT_EXPO,
-                }}
-              >
-                <MapPin size={16} className="client-slot__mark" aria-hidden="true" />
-                <span>{slot.label}</span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </motion.section>
-
       {/* 6. Final CTA Section (Preserved) */}
       <motion.section
         className="portal-section"

@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { FileCheck2, Plane, Ship, Truck } from 'lucide-react';
 import MissionVision from '../components/MissionVision';
 import YasApproach from '../components/YasApproach';
+import { useLanguage } from '../context/LanguageContext';
 import './About.css';
 
 const AboutThreeContainerCTA = lazy(() =>
@@ -130,6 +131,8 @@ const GLOBAL_NOTES = [
 ];
 
 export default function About() {
+  const { lang } = useLanguage();
+  const ar = lang === 'ar';
   const [activeCap, setActiveCap] = useState('one-team');
   const heroRef = useRef(null);
   const mosaicRef = useRef(null);
@@ -170,8 +173,8 @@ export default function About() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.15, ease: EASE_OUT_EXPO }}
             >
-              <span>ABOUT</span>
-              <span>US</span>
+              <span>{ar ? 'من' : 'ABOUT'}</span>
+              <span>{ar ? 'نحن' : 'US'}</span>
             </motion.span>
           </motion.div>
 
@@ -230,16 +233,16 @@ export default function About() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.72, delay: 0.12, ease: EASE_OUT_EXPO }}
             >
-              <p className="ab-who-story__eyebrow">01 / WHO WE ARE</p>
+              <p className="ab-who-story__eyebrow">{ar ? '01 / من نحن' : '01 / WHO WE ARE'}</p>
               <h2 id="ab-who-story-title">
-                <span>PEOPLE.</span>
-                <span>PURPOSE.</span>
-                <span className="ab-who-story__title-accent">PROGRESS.</span>
+                <span>{ar ? 'الناس.' : 'PEOPLE.'}</span>
+                <span>{ar ? 'الغرض.' : 'PURPOSE.'}</span>
+                <span className="ab-who-story__title-accent">{ar ? 'التقدم.' : 'PROGRESS.'}</span>
               </h2>
               <p className="ab-who-story__paragraph">
-                YAS Logistics connects businesses and destinations through dependable international
-                freight solutions. With a commitment to clear communication, accountability and
-                reliable coordination, we make global movement simpler and more connected.
+                {ar
+                  ? 'تربط ياس للخدمات اللوجستية الشركات والوجهات من خلال حلول شحن دولية موثوقة. ومع الالتزام بالتواصل الواضح والمسؤولية والتنسيق الموثوق، نجعل الحركة العالمية أبسط وأكثر اتصالاً.'
+                  : 'YAS Logistics connects businesses and destinations through dependable international freight solutions. With a commitment to clear communication, accountability and reliable coordination, we make global movement simpler and more connected.'}
               </p>
             </motion.div>
           </div>
@@ -261,10 +264,10 @@ export default function About() {
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
             >
-              <span className="ab-label">Global Connectivity</span>
+              <span className="ab-label">{ar ? 'الاتصال العالمي' : 'Global Connectivity'}</span>
               <h2 className="ab-world__title">
-                Connected internationally.
-                <span className="ab-world__accent"> Coordinated from KSA.</span>
+                {ar ? 'اتصال دولي.' : 'Connected internationally.'}
+                <span className="ab-world__accent">{ar ? ' منسق من المملكة.' : ' Coordinated from KSA.'}</span>
               </h2>
             </motion.div>
 
@@ -275,9 +278,9 @@ export default function About() {
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.65, delay: 0.1, ease: EASE_OUT_EXPO }}
             >
-              YAS Logistics KSA links businesses in the Kingdom with commercial markets worldwide —
-              aligning road, sea, air, and customs documentation across international freight
-              corridors.
+              {ar
+                ? 'تربط ياس للخدمات اللوجستية المملكة بالأسواق التجارية عالميًا، وتنسق الشحن البري والبحري والجوي والوثائق الجمركية عبر الممرات الدولية.'
+                : 'YAS Logistics KSA links businesses in the Kingdom with commercial markets worldwide — aligning road, sea, air, and customs documentation across international freight corridors.'}
             </motion.p>
           </div>
 
@@ -385,7 +388,9 @@ export default function About() {
                 >
                   <span className="ab-world__marker-dot" aria-hidden="true" />
                   <span className="ab-world__marker-label">
-                    {c.id === 'gcc' ? 'GCC' : c.label}
+                    {ar
+                      ? ({ gcc: 'الخليج', europe: 'أوروبا', asia: 'آسيا والمحيط الهادئ', americas: 'أمريكا الشمالية', africa: 'إفريقيا والبحر الأحمر' }[c.id])
+                      : (c.id === 'gcc' ? 'GCC' : c.label)}
                   </span>
                 </div>
               ))}
@@ -403,8 +408,20 @@ export default function About() {
                 transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE_OUT_EXPO }}
               >
                 <span className="ab-world__note-num">{note.num}</span>
-                <h3 className="ab-world__note-title">{note.title}</h3>
-                <p className="ab-world__note-desc">{note.desc}</p>
+                <h3 className="ab-world__note-title">
+                  {ar
+                    ? ({ '01': 'امتداد عبر الحدود', '02': 'روابط متعددة الوسائط', '03': 'جاهزية التخليص' }[note.num])
+                    : note.title}
+                </h3>
+                <p className="ab-world__note-desc">
+                  {ar
+                    ? ({
+                        '01': 'ربط المملكة بأصول ووجهات تجارية دولية عبر الممرات التجارية الرئيسية.',
+                        '02': 'تنسيق مسارات الشحن البري والبحري والجوي في حركة دولية واحدة منسقة.',
+                        '03': 'إعداد وثائق الاستيراد والتصدير مسبقًا لضمان انسيابية وصول الشحنات.',
+                      }[note.num])
+                    : note.desc}
+                </p>
               </motion.div>
             ))}
           </div>

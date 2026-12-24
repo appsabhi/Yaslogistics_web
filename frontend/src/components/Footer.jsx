@@ -3,49 +3,17 @@ import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import './Footer.css';
 
-const FOOTER_CONTENT = {
-  en: {
-    tagline:
-      'Road services, sea freight, air freight, and customs clearance across the Kingdom of Saudi Arabia.',
-    navTitle: 'Navigation',
-    links: [
-      { label: 'Home', to: '/' },
-      { label: 'About Us', to: '/about' },
-      { label: 'Services', to: '/services' },
-      { label: 'Downloads', to: '/downloads' },
-      { label: 'Contact Us', to: '/contact' },
-    ],
-    contactTitle: 'Contact',
-    country: 'Kingdom of Saudi Arabia',
-    inquiry: 'Send an Inquiry',
-    downloads: 'Company Profile & Forms',
-    rights: 'YAS Logistics KSA. All rights reserved.',
-    motto: 'The Kingdom, Connected.',
-  },
-  ar: {
-    tagline:
-      'خدمات النقل البري، الشحن البحري، الشحن الجوي، والتخليص الجمركي في جميع أنحاء المملكة العربية السعودية.',
-    navTitle: 'التنقل',
-    links: [
-      { label: 'الرئيسية', to: '/' },
-      { label: 'من نحن', to: '/about' },
-      { label: 'الخدمات', to: '/services' },
-      { label: 'التحميلات', to: '/downloads' },
-      { label: 'تواصل معنا', to: '/contact' },
-    ],
-    contactTitle: 'التواصل',
-    country: 'المملكة العربية السعودية',
-    inquiry: 'أرسل استفساراً',
-    downloads: 'الملف التعريفي والنماذج',
-    rights: 'ياس للخدمات اللوجستية السعودية. جميع الحقوق محفوظة.',
-    motto: 'المملكة، متصلة.',
-  },
-};
-
 export default function Footer() {
   const year = new Date().getFullYear();
-  const { lang } = useLanguage();
-  const copy = FOOTER_CONTENT[lang];
+  const { t } = useLanguage();
+
+  const links = [
+    { label: t('nav.home'), to: '/' },
+    { label: t('nav.about'), to: '/about' },
+    { label: t('nav.services'), to: '/services' },
+    { label: t('nav.downloads'), to: '/downloads' },
+    { label: t('nav.contact'), to: '/contact' },
+  ];
 
   return (
     <footer className="footer">
@@ -59,13 +27,13 @@ export default function Footer() {
                 className="footer__logo"
               />
             </Link>
-            <p className="footer__tagline">{copy.tagline}</p>
+            <p className="footer__tagline">{t('footer.tagline')}</p>
           </div>
 
           <div>
-            <h4 className="footer__heading">{copy.navTitle}</h4>
+            <h4 className="footer__heading">{t('footer.navTitle')}</h4>
             <ul className="footer__list">
-              {copy.links.map((item) => (
+              {links.map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className="footer__link">
                     {item.label}
@@ -76,18 +44,18 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="footer__heading">{copy.contactTitle}</h4>
+            <h4 className="footer__heading">{t('footer.contactTitle')}</h4>
             <ul className="footer__list">
-              <li className="footer__meta">{copy.country}</li>
+              <li className="footer__meta">{t('footer.country')}</li>
               <li>
                 <Link to="/contact" className="footer__cta-link">
-                  <span>{copy.inquiry}</span>
+                  <span>{t('footer.inquiry')}</span>
                   <ArrowRight size={14} />
                 </Link>
               </li>
               <li>
                 <Link to="/downloads" className="footer__link">
-                  {copy.downloads}
+                  {t('footer.downloads')}
                 </Link>
               </li>
             </ul>
@@ -96,9 +64,9 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <span>
-            &copy; {year} {copy.rights}
+            &copy; {year} {t('footer.rights')}
           </span>
-          <span className="footer__accent-line">{copy.motto}</span>
+          <span className="footer__accent-line">{t('footer.motto')}</span>
         </div>
       </div>
     </footer>

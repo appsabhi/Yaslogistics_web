@@ -1,9 +1,12 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import en from '../locales/en.json';
+import ar from '../locales/ar.json';
 
+const LOCALES = { en, ar };
 const LanguageContext = createContext(null);
 
-// Set to true to restore EN/AR switching and saved language preference.
-const ENABLE_MULTI_LANG = false;
+// Set to true to enable EN/AR switching and persisted language preference.
+const ENABLE_MULTI_LANG = true;
 
 export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(() => {
@@ -28,11 +31,24 @@ export function LanguageProvider({ children }) {
 
   const toggleLang = () => setLang((prev) => (prev === 'en' ? 'ar' : 'en'));
 
-  return (
-    <LanguageContext.Provider value={{ lang, setLang, toggleLang }}>
-      {children}
-    </LanguageContext.Provider>
-  );
+  const value = useMemo(() => {
+    const messages = LOCALES[lang] || en;
+    const t = (path, fallback = '') => {
+      const keys = path.split('.');
+      let cur = messages;
+      for (const k of keys) {
+        if (cur && Object.prototype.hasOwnProperty.call(cur, k)) {
+          cur = cur[k];
+        } else {
+          return fallback || path;
+        }
+      }
+      return cur;
+    };
+    return { lang, setLang, toggleLang, messages, t, isRTL: lang === 'ar' };
+  }, [lang]);
+
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {

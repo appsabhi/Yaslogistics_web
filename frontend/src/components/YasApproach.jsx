@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import './YasApproach.css';
 
 const STAGES = [
@@ -20,6 +21,8 @@ const STAGES = [
 ];
 
 export default function YasApproach() {
+  const { lang } = useLanguage();
+  const ar = lang === 'ar';
   const trackRef = useRef(null);
   const pinRef = useRef(null);
   const seaRef = useRef(null);
@@ -144,15 +147,16 @@ export default function YasApproach() {
     <section className="yas-approach" aria-labelledby="yas-approach-title">
       <header className="yas-approach__header">
         <div>
-          <small>02 / THE YAS APPROACH</small>
+          <small>{ar ? '02 / نهج ياس' : '02 / THE YAS APPROACH'}</small>
           <h1 id="yas-approach-title">
-            Moving Logistics Forward,
-            <span>One Step at a Time.</span>
+            {ar ? 'نقود الخدمات اللوجستية إلى الأمام،' : 'Moving Logistics Forward,'}
+            <span>{ar ? 'خطوة واحدة في كل مرة.' : 'One Step at a Time.'}</span>
           </h1>
         </div>
         <p>
-          At YAS Logistics, we believe every successful shipment begins with a clear
-          understanding, thoughtful planning and a commitment to dependable service.
+          {ar
+            ? 'في ياس للخدمات اللوجستية، نؤمن أن كل شحنة ناجحة تبدأ بفهم واضح وتخطيط مدروس والتزام بخدمة موثوقة.'
+            : 'At YAS Logistics, we believe every successful shipment begins with a clear understanding, thoughtful planning and a commitment to dependable service.'}
         </p>
       </header>
 
@@ -186,14 +190,18 @@ export default function YasApproach() {
                 className={`yas-approach__card yas-approach__card--${index + 1}`}
               >
                 <small>{stage.number}</small>
-                <h3>{stage.title}</h3>
-                <p>{stage.text}</p>
+                <h3>{ar ? ({ '01': 'الفهم', '02': 'التنسيق', '03': 'التسليم' }[stage.number]) : stage.title}</h3>
+                <p>{ar ? ({
+                  '01': 'نأخذ الوقت الكافي لفهم متطلباتك اللوجستية وأولوياتك.',
+                  '02': 'نركز على التخطيط والتنسيق الدقيقين للحفاظ على سير كل حركة في المسار الصحيح.',
+                  '03': 'نسعى لجعل كل تجربة لوجستية سلسة وموثوقة ومباشرة.',
+                }[stage.number]) : stage.text}</p>
               </article>
             ))}
           </div>
 
           <h2 ref={closingRef} className="yas-approach__closing">
-            Every journey matters. <span>Every movement counts.</span>
+            {ar ? 'كل رحلة تهم.' : 'Every journey matters.'} <span>{ar ? 'كل حركة لها وزنها.' : 'Every movement counts.'}</span>
           </h2>
         </div>
       </div>

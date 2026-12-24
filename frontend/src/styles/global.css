@@ -203,3 +203,54 @@ p {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   Arabic Typography & Global RTL Adjustments
+   ========================================================================== */
+html[dir='rtl'] {
+  --font-heading: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+}
+
+html[dir='rtl'] body {
+  font-family: var(--font-body);
+  line-height: 1.72;
+  letter-spacing: 0;
+}
+
+html[dir='rtl'] h1,
+html[dir='rtl'] h2,
+html[dir='rtl'] h3,
+html[dir='rtl'] h4,
+html[dir='rtl'] h5,
+html[dir='rtl'] h6,
+html[dir='rtl'] [class*='eyebrow'],
+html[dir='rtl'] [class*='meta'],
+html[dir='rtl'] [class*='label'],
+html[dir='rtl'] [class*='subhead'],
+html[dir='rtl'] button,
+html[dir='rtl'] a {
+  letter-spacing: 0 !important;
+  text-transform: none;
+}
+
+html[dir='rtl'] .page-shell__inner {
+  text-align: start;
+}
+
+/* Flip directional forward arrows cleanly in RTL */
+html[dir='rtl'] .footer__cta-link svg {
+  transform: scaleX(-1);
+}
+
+/* Ensure touch-friendly controls & clean wrapping on small mobile screens */
+@media (max-width: 480px) {
+  .page-shell__title {
+    font-size: clamp(1.9rem, 8.2vw, 2.5rem);
+  }
+
+  .page-shell__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -375,9 +375,10 @@
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   .navbar-track,
   .navbar-lang,
+  .navbar-contact,
   .navbar-cta {
     display: none;
   }
@@ -388,6 +389,18 @@
 
   .navbar-drawer {
     display: block;
+  }
+
+  .navbar-deck {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .navbar-wing {
+    grid-column: 2;
+  }
+
+  .navbar-right {
+    grid-column: 3;
   }
 
   .navbar-logo {
@@ -457,6 +470,15 @@
   .navbar-wrap {
     padding-top: 8px;
   }
+
+  .navbar-deck {
+    grid-template-columns: 1fr auto 1fr;
+    min-height: 68px;
+  }
+
+  .navbar-logo {
+    height: 52px;
+  }
 }
 
 @media (max-width: 420px) {
@@ -466,7 +488,7 @@
   }
 
   .navbar-logo {
-    height: 44px;
+    height: 48px;
   }
 
   .navbar-wing {

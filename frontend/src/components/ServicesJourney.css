@@ -1,0 +1,429 @@
+/* ==========================================================================
+   YAS Logistics — Continuous 3D Miniature Services Journey (White Approved)
+   Solid opaque readable content panels + clean standard rounded corners
+   ========================================================================== */
+
+.sj {
+  position: relative;
+  z-index: 2;
+  margin-top: 0;
+  padding-top: 0;
+  padding-bottom: clamp(88px, 8vw, 120px);
+  background: #ffffff;
+  color: #0a1b33;
+  border-top-left-radius: 36px;
+  border-top-right-radius: 36px;
+  box-shadow: 0 -22px 58px rgba(10, 27, 51, 0.2);
+  overflow-x: clip;
+  will-change: opacity;
+}
+
+.sj-view {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  z-index: 1;
+  border-top-left-radius: 36px;
+  border-top-right-radius: 36px;
+  background:
+    radial-gradient(
+      ellipse 76% 62% at 50% 48%,
+      rgba(244, 247, 248, 0.72) 0%,
+      rgba(255, 255, 255, 0) 78%
+    ),
+    #ffffff;
+  overflow: hidden;
+}
+
+.sj-view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Vertical live journey progress rail */
+.sj-rail {
+  position: sticky;
+  top: 0;
+  height: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.sj-rail__inner {
+  position: absolute;
+  right: clamp(14px, 2vw, 28px);
+  top: 50vh;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #d7e1e7;
+  box-shadow: 0 8px 24px rgba(10, 27, 51, 0.08);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out-expo);
+}
+
+.sj-rail__inner.is-visible {
+  opacity: 1;
+}
+
+.sj-rail__label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-heading);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #0a1b33;
+}
+
+.sj-rail__sub {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #248232;
+}
+
+.sj-rail__track {
+  position: relative;
+  width: 2px;
+  height: 108px;
+  background: #dbe3e8;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.sj-rail__fill {
+  position: absolute;
+  inset: 0;
+  background: #3dae49;
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+.sj-rail__dots {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  align-items: center;
+}
+
+.sj-rail__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid #9eb0bd;
+  background: #ffffff;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.sj-rail__dot.is-active {
+  background: #3dae49;
+  border-color: #3dae49;
+  transform: scale(1.25);
+}
+
+.sj-rail__dot.is-done {
+  background: #0a1b33;
+  border-color: #0a1b33;
+}
+
+/* Single sticky overlay plane — cards never unstick, jump, or shift vertically */
+.sj-overlay {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  margin-top: -100vh;
+  margin-top: -100svh;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Pure scroll-track spacer driving continuous Three.js choreography (4 × 225vh) */
+.sj-story {
+  position: relative;
+  height: 900vh;
+  margin-top: -100vh;
+  margin-top: -100svh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.sj--fallback .sj-story {
+  height: auto;
+  margin-top: 0;
+  padding-block: 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* Solid 100% opaque white content panel — stable position across all 4 services */
+.sj-copy {
+  position: absolute;
+  top: max(96px, 14vh);
+  width: min(424px, 34vw);
+  min-height: clamp(410px, 46vh, 490px);
+  padding: clamp(24px, 2.4vw, 32px) clamp(22px, 2.4vw, 30px);
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #d5e0e6;
+  border-top: 3px solid #3dae49;
+  border-radius: 24px;
+  box-shadow: 0 20px 48px rgba(10, 27, 51, 0.1);
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+
+.sj-copy--left {
+  left: clamp(24px, 5.5vw, 88px);
+}
+
+.sj-copy--right {
+  right: clamp(56px, 6.8vw, 108px);
+}
+
+.sj-copy--fallback {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  min-height: 0;
+  margin-inline: clamp(20px, 5vw, 72px);
+  pointer-events: auto;
+}
+
+.sj-copy__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #248232;
+}
+
+.sj-copy__rule {
+  width: 22px;
+  height: 2px;
+  background: #3dae49;
+  flex-shrink: 0;
+}
+
+.sj-copy__num {
+  color: #0a1b33;
+}
+
+.sj-copy__title {
+  margin: 0 0 14px;
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 2.75vw, 38px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.024em;
+  color: #0a1b33;
+}
+
+.sj-copy__desc {
+  margin: 0 0 22px;
+  max-width: 44ch;
+  font-family: var(--font-body);
+  font-size: clamp(14.5px, 1vw, 15.5px);
+  line-height: 1.66;
+  color: #223447;
+}
+
+.sj-copy__subhead {
+  margin: 0 0 6px;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #248232;
+}
+
+.sj-copy__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #d5e0e6;
+}
+
+.sj-copy__list li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #d5e0e6;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.38;
+  color: #223447;
+  transition:
+    border-color 0.35s var(--ease-out-expo),
+    color 0.35s var(--ease-out-expo);
+}
+
+.sj-copy__list li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3dae49;
+  opacity: 0.4;
+  flex-shrink: 0;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.sj-copy__list li.is-on {
+  color: #0a1b33;
+  border-bottom-color: rgba(61, 174, 73, 0.55);
+}
+
+.sj-copy__list li.is-on::before {
+  background: #3dae49;
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* Tablet refinement */
+@media (max-width: 1120px) {
+  .sj {
+    padding-top: 0;
+    padding-bottom: 72px;
+  }
+
+  .sj-copy {
+    width: min(370px, 40vw);
+    min-height: 390px;
+    padding: 22px 22px;
+    border-radius: 20px;
+  }
+
+  .sj-copy--right {
+    right: clamp(52px, 6vw, 72px);
+  }
+}
+
+/* Mobile layout — all 4 cards share one rock-solid bottom anchor, zero jump */
+@media (max-width: 860px) {
+  .sj {
+    margin-top: 0;
+    padding-top: 0;
+    padding-bottom: 56px;
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+  }
+
+  .sj-view {
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+  }
+
+  .sj-rail {
+    display: none;
+  }
+
+  .sj-story {
+    height: 860vh;
+  }
+
+  .sj-copy,
+  .sj-copy--left,
+  .sj-copy--right {
+    top: auto;
+    left: 3.5vw;
+    right: 3.5vw;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: auto;
+    min-height: 292px;
+    padding: 18px 18px 14px;
+    background: #ffffff;
+    border: 1px solid #d5e0e6;
+    border-top: 3px solid #3dae49;
+    border-radius: 20px;
+    box-shadow: 0 14px 36px rgba(10, 27, 51, 0.16);
+  }
+
+  .sj-copy__meta {
+    margin-bottom: 8px;
+    font-size: 11px;
+  }
+
+  .sj-copy__title {
+    font-size: clamp(21px, 5.6vw, 26px);
+    margin-bottom: 8px;
+  }
+
+  .sj-copy__desc {
+    margin-bottom: 12px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .sj-copy__subhead {
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+
+  .sj-copy__list li {
+    padding: 6px 0;
+    font-size: 12.8px;
+  }
+}
+
+/* Arabic RTL typography polish — keeps the 3D scene unmirrored while adapting UI */
+html[dir='rtl'] .sj-copy {
+  text-align: start;
+}
+
+html[dir='rtl'] .sj-copy__title {
+  line-height: 1.28;
+  letter-spacing: 0;
+}
+
+html[dir='rtl'] .sj-copy__desc {
+  line-height: 1.8;
+}
+
+html[dir='rtl'] .sj-rail__label,
+html[dir='rtl'] .sj-rail__sub {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sj-copy__list li,
+  .sj-rail__inner,
+  .sj-rail__dot {
+    transition: none !important;
+  }
+}
