@@ -85,9 +85,9 @@ export default function Navbar() {
           {/* Right: Stacked Contact (Phone + Email) + Language Switcher + CTA + Mobile Toggle */}
           <div className="navbar-right">
             <div className="navbar-contact">
-              <a href="tel:+966110000000" className="navbar-contact__row" dir="ltr">
+              <a href="tel:+966126876309" className="navbar-contact__row" dir="ltr">
                 <Phone size={12} className="navbar-contact__icon" />
-                <span>+966 11 000 0000</span>
+                <span >+966 12 687 6309</span>
               </a>
               <a href="mailto:info@yaslogistics.sa" className="navbar-contact__row" dir="ltr">
                 <Mail size={12} className="navbar-contact__icon" />
