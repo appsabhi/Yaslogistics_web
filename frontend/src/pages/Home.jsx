@@ -1,13 +1,11 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, MapPin } from 'lucide-react';
 import Button from '../components/Button';
+import GlobalConnectivity from '../components/GlobalConnectivity';
 import { useLanguage } from '../context/LanguageContext';
 import './Home.css';
 
-const ContainerWorldCanvas = lazy(() =>
-  import('../components/ContainerWorld/ContainerWorldCanvas')
-);
 const GlobalCorridorGlobe = lazy(() =>
   import('../components/GlobalCorridorGlobe')
 );
@@ -336,40 +334,6 @@ const HOME_COPY = {
   },
 };
 
-function JourneyServicesSection({ lang, readyToMount }) {
-  const [mountCanvas, setMountCanvas] = useState(false);
-
-  useEffect(() => {
-    if (!readyToMount || mountCanvas) return undefined;
-    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-      const id = window.requestIdleCallback(() => setMountCanvas(true), { timeout: 400 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const timer = window.setTimeout(() => setMountCanvas(true), 80);
-    return () => window.clearTimeout(timer);
-  }, [readyToMount, mountCanvas]);
-
-  if (!mountCanvas) {
-    return (
-      <section className="ts-track" aria-label="Freight terminal journey">
-        <div className="ts-stage" />
-      </section>
-    );
-  }
-
-  return (
-    <Suspense
-      fallback={
-        <section className="ts-track" aria-label="Freight terminal journey">
-          <div className="ts-stage" />
-        </section>
-      }
-    >
-      <ContainerWorldCanvas lang={lang} />
-    </Suspense>
-  );
-}
-
 export default function Home() {
   const { lang } = useLanguage();
   const copy = HOME_COPY[lang];
@@ -529,15 +493,8 @@ export default function Home() {
         </section>
       )}
 
-      {/* 4. Terminal at Sunrise Live 3D WebGL Journey (opacity-only so sticky stays intact) */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, amount: 0.05 }}
-        transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
-      >
-        <JourneyServicesSection lang={lang} readyToMount={heroAssembled} />
-      </motion.div>
+      {/* 4. Global Connectivity — Editorial Dotted World Map Atlas */}
+      <GlobalConnectivity />
 
       {/* 6. Final CTA Section (Preserved) */}
       <motion.section

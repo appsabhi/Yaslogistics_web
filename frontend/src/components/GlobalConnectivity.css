@@ -1,0 +1,292 @@
+/* ==========================================================================
+   Global Connectivity — Editorial Dotted World Map Atlas
+   ========================================================================== */
+
+.ab-label {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-deep-green);
+  margin-bottom: var(--space-3);
+}
+
+.ab-world {
+  position: relative;
+  z-index: 1;
+  background-color: var(--color-surface-subtle);
+  padding-block: clamp(4.5rem, 8.5vw, 7.5rem);
+}
+
+.ab-world__head {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.ab-world__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.8vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--color-navy);
+}
+
+.ab-world__accent {
+  display: block;
+  color: var(--color-deep-green);
+}
+
+.ab-world__lead {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  max-width: 44ch;
+}
+
+/* Open borderless editorial stage for the dotted green world map */
+.ab-world__stage {
+  position: relative;
+  background-color: transparent;
+  padding: clamp(0.5rem, 1.5vw, 1rem) 0;
+  overflow: visible;
+  will-change: clip-path, opacity;
+}
+
+.ab-world__canvas {
+  position: relative;
+  width: 100%;
+  /* Matches exact intrinsic 2000x666 PNG ratio so SVG arcs & pins never drift */
+  aspect-ratio: 2000 / 666;
+  overflow: visible;
+  background-color: transparent;
+}
+
+.ab-world__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  mix-blend-mode: multiply;
+  will-change: transform;
+}
+
+.ab-world__arcs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ab-world__hub {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ab-world__hub-dot {
+  position: relative;
+  z-index: 2;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-bright-green);
+  border: 2px solid var(--color-white);
+  box-shadow: 0 0 0 1.5px var(--color-navy);
+}
+
+.ab-world__pulse {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-deep-green);
+  transform: scale(0.8);
+  opacity: 0;
+  pointer-events: none;
+  animation: abWorldRadar 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.ab-world__pulse--delay {
+  animation-delay: 1.4s;
+}
+
+@keyframes abWorldRadar {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(3.6);
+    opacity: 0;
+  }
+}
+
+.ab-world__hub-label {
+  position: absolute;
+  left: calc(100% + 10px);
+  bottom: calc(100% + 12px);
+  font-family: var(--font-heading);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-white);
+  background: var(--color-navy);
+  padding: 2px 7px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(7, 26, 46, 0.2);
+}
+
+/* Editorial atlas markers positioned cleanly in open ocean (no dot clutter) */
+.ab-world__marker {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.ab-world__marker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-deep-green);
+  border: 1.5px solid var(--color-white);
+  box-shadow: 0 0 0 1px var(--color-navy);
+  flex-shrink: 0;
+}
+
+.ab-world__marker-label {
+  position: absolute;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-navy);
+  white-space: nowrap;
+  padding: 0;
+  background: transparent;
+  line-height: 1.2;
+}
+
+/* Open-ocean placements so zero labels overlap green continent dots */
+.ab-world__marker--europe .ab-world__marker-label {
+  bottom: calc(100% + 10px);
+  right: 50%;
+  transform: translateX(35%);
+}
+
+.ab-world__marker--americas .ab-world__marker-label {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ab-world__marker--asia .ab-world__marker-label {
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ab-world__marker--gcc .ab-world__marker-label {
+  left: calc(100% + 8px);
+  top: calc(100% + 2px);
+}
+
+.ab-world__marker--africa .ab-world__marker-label {
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ab-world__notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  margin-top: clamp(2.25rem, 4vw, 3rem);
+  padding-top: clamp(1.75rem, 2.5vw, 2.25rem);
+  border-top: 1px solid var(--color-surface-border);
+}
+
+.ab-world__note {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ab-world__note-num {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-deep-green);
+}
+
+.ab-world__note-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 1.6vw, 1.38rem);
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.ab-world__note-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.64;
+  color: var(--color-text-secondary);
+  max-width: 36ch;
+}
+
+@media (max-width: 1024px) {
+  .ab-world__head {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 780px) {
+  .ab-world__canvas {
+    aspect-ratio: 2000 / 666;
+  }
+
+  .ab-world__marker-label {
+    font-size: 0.54rem;
+    padding: 1px 4px;
+  }
+
+  .ab-world__hub-label {
+    font-size: 0.56rem;
+    padding: 1px 4px;
+  }
+
+  .ab-world__notes {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-world__pulse,
+  .ab-world__signal {
+    animation: none;
+    display: none;
+  }
+}
