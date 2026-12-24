@@ -89,9 +89,9 @@ export default function Navbar() {
                 <Phone size={12} className="navbar-contact__icon" />
                 <span >+966 12 687 6309</span>
               </a>
-              <a href="mailto:info@yaslogistics.sa" className="navbar-contact__row" dir="ltr">
+              <a href="mailto:info@yaslogisticsksa.com" className="navbar-contact__row" dir="ltr">
                 <Mail size={12} className="navbar-contact__icon" />
-                <span>info@yaslogistics.sa</span>
+                <span>info@yaslogisticsksa.com</span>
               </a>
             </div>
 
