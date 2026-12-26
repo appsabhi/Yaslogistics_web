@@ -179,12 +179,14 @@
   top: -220px;
   left: 50%;
   transform: translateX(-50%);
+  transform-origin: top center;
   width: 18px;
   height: 245px;
   display: flex;
   justify-content: space-between;
   pointer-events: none;
   z-index: 0;
+  animation: abCableSway 6.5s ease-in-out 1.5s infinite;
 }
 
 .ab-hero__cables i {
@@ -201,15 +203,17 @@
 }
 
 .ab-hero__container-img {
+  --ab-container-scale: 1.06;
   position: relative;
   z-index: 1;
   width: 100%;
   height: auto;
   display: block;
   object-fit: contain;
-  transform: scale(1.06);
+  transform: scale(var(--ab-container-scale));
   transform-origin: top center;
   filter: drop-shadow(0 28px 36px rgba(4, 16, 28, 0.34));
+  animation: abContainerSway 6.5s ease-in-out 1.5s infinite;
 }
 
 .ab-hero__shadow {
@@ -218,6 +222,49 @@
   margin-top: -16px;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(7, 26, 46, 0.24) 0%, transparent 72%);
+  animation: abShadowSway 6.5s ease-in-out 1.5s infinite;
+}
+
+@keyframes abCableSway {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-50%) rotate(0.45deg);
+  }
+  75% {
+    transform: translateX(-50%) rotate(-0.45deg);
+  }
+}
+
+@keyframes abContainerSway {
+  0%,
+  100% {
+    transform: scale(var(--ab-container-scale)) translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: scale(var(--ab-container-scale)) translate3d(-2.5px, 0, 0) rotate(0.65deg);
+  }
+  75% {
+    transform: scale(var(--ab-container-scale)) translate3d(2.5px, 0, 0) rotate(-0.65deg);
+  }
+}
+
+@keyframes abShadowSway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  25% {
+    transform: translate3d(-4px, 0, 0);
+    opacity: 0.9;
+  }
+  75% {
+    transform: translate3d(4px, 0, 0);
+    opacity: 0.9;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1905,7 +1952,7 @@
   }
 
   .ab-hero__container-img {
-    transform: scale(1.02);
+    --ab-container-scale: 1.02;
   }
 
   .ab-hero__cables {
@@ -2548,6 +2595,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ab-hero__cables,
+  .ab-hero__container-img,
+  .ab-hero__shadow,
   .ab-marquee__track,
   .ab-world__pulse,
   .ab-world__pin-ring,

@@ -44,7 +44,12 @@ export default function Navbar() {
     };
   }, [isMenuOpen]);
 
-  const usesFramedHero = pathname === '/' || pathname === '/about' || pathname === '/services';
+  const usesFramedHero =
+    pathname === '/' ||
+    pathname === '/about' ||
+    pathname === '/services' ||
+    pathname === '/downloads' ||
+    pathname === '/contact';
 
   return (
     <header
@@ -85,9 +90,9 @@ export default function Navbar() {
           {/* Right: Stacked Contact (Phone + Email) + Language Switcher + CTA + Mobile Toggle */}
           <div className="navbar-right">
             <div className="navbar-contact">
-              <a href="tel:+966126876309" className="navbar-contact__row" dir="ltr">
+              <a href="tel:+966552621144" className="navbar-contact__row" dir="ltr">
                 <Phone size={12} className="navbar-contact__icon" />
-                <span >+966 12 687 6309</span>
+                <span >+966 55 262 1144</span>
               </a>
               <a href="mailto:info@yaslogisticsksa.com" className="navbar-contact__row" dir="ltr">
                 <Mail size={12} className="navbar-contact__icon" />

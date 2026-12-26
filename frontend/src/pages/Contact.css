@@ -1,0 +1,900 @@
+/* ==========================================================================
+   YAS Logistics KSA — Contact Us Page
+   Palette: Navy #0A1B33 | Green #3DAE49 | Teal #2A8C8C
+   ========================================================================== */
+
+.ct-page {
+  --ct-navy: #0a1b33;
+  --ct-navy-deep: #071426;
+  --ct-green: #3dae49;
+  --ct-green-dark: #2e8f38;
+  --ct-teal: #2a8c8c;
+  --ct-teal-soft: rgba(42, 140, 140, 0.12);
+  --ct-green-soft: rgba(61, 174, 73, 0.12);
+  --ct-border: #dce5df;
+  --ct-surface: #ffffff;
+  --ct-subtle: #f4f7f5;
+
+  background-color: var(--ct-surface);
+  color: var(--ct-navy);
+  overflow-x: clip;
+}
+
+/* --------------------------------------------------------------------------
+   1. Framed 3D Container-Lorry Reveal Hero + Post-Exit Shipyard Background
+   -------------------------------------------------------------------------- */
+.ct-hero-frame {
+  background-color: var(--ct-surface);
+  padding: 12px;
+}
+
+.ct-hero {
+  position: relative;
+  height: calc(100vh - 24px);
+  height: calc(100svh - 24px);
+  min-height: 540px;
+  border-radius: 20px;
+  color: var(--color-white);
+  overflow: hidden;
+  background:
+    radial-gradient(70% 80% at 100% 72%, rgba(61, 174, 73, 0.62), rgba(61, 174, 73, 0) 68%),
+    radial-gradient(95% 70% at 42% 63%, rgba(42, 140, 140, 0.92), rgba(42, 140, 140, 0) 72%),
+    linear-gradient(180deg, #0a1b33 0%, #0b2038 34%, #103a4c 66%, #0a1b33 100%);
+  isolation: isolate;
+}
+
+/* Shipyard background — hidden during lorry pass, smoothly revealed after lorry exits */
+.ct-hero__shipyard {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ct-hero__shipyard.is-revealed {
+  opacity: 1;
+}
+
+.ct-hero__shipyard-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  opacity: 0.28;
+}
+
+.ct-hero__shipyard-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 48%, rgba(10, 27, 51, 0.25) 0%, rgba(10, 27, 51, 0.72) 100%),
+    linear-gradient(180deg, rgba(10, 27, 51, 0.55) 0%, rgba(10, 27, 51, 0.2) 50%, rgba(10, 27, 51, 0.68) 100%);
+}
+
+/* Centered Headline (uncovered word-by-word by container rear edge) */
+.ct-hero__title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - min(7.35vw, 12.1vh));
+  z-index: 1;
+  margin: 0;
+  padding-inline: var(--container-padding);
+  text-align: center;
+  text-transform: uppercase;
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, min(7vw, 11.5vh), 7.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--color-white);
+}
+
+.ct-hero__line {
+  display: block;
+  white-space: nowrap;
+}
+
+.ct-hero__title-accent {
+  font-style: normal;
+  color: var(--ct-green);
+}
+
+/* Three.js WebGL 3D Lorry Canvas */
+.ct-hero__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Supporting Description & CTA (revealed cleanly once lorry exits) */
+.ct-hero__footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + min(8.8vw, 14vh));
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-5);
+  padding-inline: var(--container-padding);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+}
+
+.ct-hero__footer.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.ct-hero__lead {
+  margin: 0;
+  font-size: clamp(0.96rem, 1.25vw, 1.12rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 52ch;
+}
+
+.ct-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--ct-green);
+  color: var(--ct-navy);
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  touch-action: manipulation;
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 120ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.ct-hero__cta svg {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ct-hero__cta:active {
+  transform: scale(0.98);
+}
+
+/* --------------------------------------------------------------------------
+   2. Contact Information — Three Clean Blocks
+   -------------------------------------------------------------------------- */
+.ct-info-strip {
+  padding-top: clamp(3rem, 6vw, 4.75rem);
+  padding-bottom: clamp(2.5rem, 5vw, 3.75rem);
+  background-color: var(--ct-surface);
+}
+
+.ct-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.ct-info-block {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border-radius: 16px;
+  background-color: #f6f8f7;
+  transition:
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ct-info-block__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+
+.ct-info-block__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ct-surface);
+  color: var(--ct-navy);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.ct-info-block__icon--green {
+  color: var(--ct-green);
+}
+
+.ct-info-block__icon--teal {
+  color: var(--ct-teal);
+}
+
+.ct-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.38rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid #e2e8e4;
+  background-color: var(--ct-surface);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease,
+    background-color 160ms ease,
+    transform 100ms ease;
+}
+
+.ct-copy-btn:active {
+  transform: scale(0.96);
+}
+
+.ct-copy-btn--done {
+  border-color: var(--ct-green);
+  background-color: var(--ct-green-soft);
+  color: var(--ct-green-dark);
+}
+
+.ct-info-block__label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+}
+
+.ct-info-block__value {
+  font-family: var(--font-heading);
+  font-size: clamp(1.02rem, 1.3vw, 1.16rem);
+  font-weight: var(--weight-semibold);
+  color: var(--ct-navy);
+  overflow-wrap: anywhere;
+  transition: color 180ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   3. Spacious Two-Column Contact Form Section
+   -------------------------------------------------------------------------- */
+.ct-form-section {
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  background-color: #f6f8f7;
+}
+
+.ct-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2.5rem, 5vw, 4.75rem);
+  align-items: center;
+}
+
+.ct-form-intro {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-2);
+}
+
+.ct-form-intro__kicker {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ct-teal);
+  margin-bottom: var(--space-4);
+}
+
+.ct-form-intro__heading {
+  margin: 0 0 var(--space-6);
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--ct-navy);
+}
+
+.ct-form-intro__heading span {
+  display: block;
+}
+
+.ct-form-intro__heading-accent {
+  color: var(--ct-green);
+}
+
+/* Open Shipping Container PNG — larger 3D presence, unboxed, naturally blended */
+.ct-container-visual {
+  position: relative;
+  width: 100%;
+  margin-top: var(--space-3);
+  perspective: 1200px;
+}
+
+.ct-container-visual::after {
+  content: '';
+  display: block;
+  width: 84%;
+  height: 22px;
+  margin: -14px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 27, 51, 0.16) 0%,
+    rgba(10, 27, 51, 0.05) 55%,
+    transparent 76%
+  );
+  pointer-events: none;
+}
+
+.ct-container-visual__img {
+  width: 108%;
+  max-width: 680px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transform: rotateY(4deg) rotateX(1.5deg) translateZ(0);
+  transform-origin: center center;
+  transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[dir='rtl'] .ct-container-visual__img {
+  transform: scaleX(-1) rotateY(-4deg) rotateX(1.5deg) translateZ(0);
+}
+
+/* Right: Clean White Form Card */
+.ct-form-card {
+  padding: clamp(2rem, 4vw, 3rem);
+  border-radius: 18px;
+  background-color: var(--ct-surface);
+  border: 1px solid #e6ece8;
+}
+
+.ct-form-card__head {
+  margin-bottom: var(--space-6);
+}
+
+.ct-form-card__title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: var(--weight-bold);
+  color: var(--ct-navy);
+}
+
+.ct-form-card__desc {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.ct-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.ct-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.ct-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ct-field__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--ct-navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ct-field__req {
+  color: var(--ct-green);
+}
+
+.ct-field__opt {
+  font-weight: var(--weight-regular);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.ct-input,
+.ct-textarea {
+  width: 100%;
+  padding: 0.85rem 1.05rem;
+  border-radius: 10px;
+  border: 1px solid #dce5df;
+  background-color: #fafbfa;
+  color: var(--ct-navy);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.ct-input::placeholder,
+.ct-textarea::placeholder {
+  color: #8796a2;
+}
+
+.ct-input:focus,
+.ct-textarea:focus {
+  outline: none;
+  background-color: var(--ct-surface);
+  border-color: var(--ct-teal);
+  box-shadow: 0 0 0 3px var(--ct-teal-soft);
+}
+
+.ct-input[aria-invalid='true'],
+.ct-textarea[aria-invalid='true'] {
+  border-color: #c63636;
+  background-color: #fff8f8;
+}
+
+.ct-textarea {
+  min-height: 136px;
+  resize: vertical;
+}
+
+.ct-field__error {
+  font-size: var(--text-xs);
+  color: #b42318;
+  font-weight: var(--weight-medium);
+}
+
+/* Service Pills */
+.ct-services-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.ct-service-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ct-pill {
+  padding: 0.52rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid #dce5df;
+  background-color: #fafbfa;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 100ms ease;
+}
+
+.ct-pill:active {
+  transform: scale(0.97);
+}
+
+.ct-pill--active {
+  background-color: var(--ct-navy);
+  border-color: var(--ct-navy);
+  color: var(--color-white);
+}
+
+.ct-form__actions {
+  padding-top: var(--space-2);
+}
+
+.ct-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.95rem 2rem;
+  border-radius: 10px;
+  border: none;
+  background-color: var(--ct-green);
+  color: var(--ct-navy);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 100ms ease,
+    opacity 180ms ease;
+}
+
+.ct-submit-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ct-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Confirmation State */
+.ct-success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: var(--space-4) 0;
+}
+
+.ct-success__badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ct-green-soft);
+  color: var(--ct-green-dark);
+}
+
+.ct-success__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  font-weight: var(--weight-bold);
+  color: var(--ct-navy);
+}
+
+.ct-success__desc {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+  max-width: 48ch;
+}
+
+.ct-success__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.ct-success__mailto {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.85rem 1.4rem;
+  border-radius: 10px;
+  background-color: var(--ct-navy);
+  color: var(--color-white);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  transition: background-color 180ms ease;
+}
+
+.ct-success__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.85rem 1.4rem;
+  border-radius: 10px;
+  border: 1px solid #dce5df;
+  background-color: transparent;
+  color: var(--ct-navy);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   4. Office Location Section
+   -------------------------------------------------------------------------- */
+.ct-loc {
+  padding-block: clamp(3rem, 6vw, 4.75rem);
+  background-color: #f8faf9;
+  border-top: 1px solid var(--color-surface-border);
+}
+
+.ct-loc__inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  width: 100%;
+  min-width: 0;
+}
+
+.ct-loc__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5) var(--space-8);
+}
+
+.ct-loc__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 660px;
+}
+
+.ct-loc__label {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ct-teal);
+}
+
+.ct-loc__heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ct-navy);
+}
+
+.ct-loc__heading-accent {
+  color: var(--ct-green);
+}
+
+.ct-loc__address {
+  margin: var(--space-1) 0 0;
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.ct-loc__office {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-bold);
+  color: var(--ct-navy);
+}
+
+.ct-loc__btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 6px;
+  background-color: var(--ct-navy);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: background-color 180ms ease;
+}
+
+.ct-loc__map-wrap {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 420px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--color-surface-border);
+  background-color: var(--ct-surface);
+}
+
+.ct-loc__iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .ct-loc__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  .ct-loc__map-wrap {
+    height: 340px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ct-loc__btn {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .ct-loc__map-wrap {
+    height: 280px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Hover States (gated for fine pointers)
+   -------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  .ct-hero__cta:hover {
+    background-color: #54c65f;
+  }
+
+  .ct-hero__cta:hover svg {
+    transform: translateY(3px);
+  }
+
+  .ct-info-block:hover {
+    background-color: #eef3f0;
+    transform: translateY(-2px);
+  }
+
+  .ct-info-block:hover .ct-info-block__icon {
+    background-color: var(--ct-navy);
+    color: var(--color-white);
+  }
+
+  .ct-info-block--link:hover .ct-info-block__value {
+    color: var(--ct-teal);
+  }
+
+  .ct-submit-btn:hover:not(:disabled) {
+    background-color: #54c65f;
+  }
+
+  .ct-success__mailto:hover {
+    background-color: #132c4f;
+  }
+
+  .ct-success__reset:hover {
+    border-color: var(--ct-navy);
+    background-color: #f6f8f7;
+  }
+
+  .ct-loc__btn:hover {
+    background-color: var(--ct-teal);
+  }
+
+  .ct-container-visual:hover .ct-container-visual__img {
+    transform: rotateY(1.5deg) rotateX(0.5deg) scale(1.03);
+  }
+
+  html[dir='rtl'] .ct-container-visual:hover .ct-container-visual__img {
+    transform: scaleX(-1) rotateY(-1.5deg) rotateX(0.5deg) scale(1.03);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   RTL Mirroring
+   -------------------------------------------------------------------------- */
+html[dir='rtl'] .ct-submit-btn svg {
+  transform: scaleX(-1);
+}
+
+html[dir='rtl'] .ct-loc__btn svg {
+  transform: scaleX(-1);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .ct-hero {
+    height: clamp(460px, 64svh, 580px);
+    min-height: 440px;
+  }
+
+  .ct-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ct-form-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .ct-container-visual__img {
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .ct-hero-frame {
+    padding: 8px;
+  }
+
+  .ct-hero {
+    height: clamp(420px, 58svh, 520px);
+    min-height: 400px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ct-hero {
+    height: clamp(380px, 52svh, 450px);
+    min-height: 370px;
+  }
+
+  .ct-hero__title {
+    top: calc(44% - min(7.5vw, 9vh));
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+  }
+
+  .ct-hero__footer {
+    top: calc(44% + min(11vw, 11vh));
+    gap: var(--space-4);
+  }
+
+  .ct-hero__lead {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .ct-hero__cta {
+    padding: 0.78rem 1.4rem;
+    font-size: 0.78rem;
+  }
+
+  .ct-hero__shipyard-img {
+    object-position: 55% center;
+  }
+
+  .ct-form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .ct-form-card {
+    padding: 1.5rem;
+  }
+
+  .ct-submit-btn {
+    width: 100%;
+  }
+}

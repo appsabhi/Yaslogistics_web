@@ -1,0 +1,426 @@
+/* ==========================================================================
+   YAS Logistics KSA — Downloads / Resource Centre Page
+   Palette: Navy #0A1B33 | Green #3DAE49 | Teal #2A8C8C | White #FFFFFF
+   ========================================================================== */
+
+.dl-page {
+  --dl-navy: #0a1b33;
+  --dl-navy-deep: #071426;
+  --dl-green: #3dae49;
+  --dl-teal: #2a8c8c;
+  --dl-surface: #ffffff;
+  --dl-subtle: #f6f8f7;
+  --dl-border: #dce5df;
+
+  background-color: var(--dl-surface);
+  color: var(--dl-navy);
+  overflow-x: clip;
+}
+
+/* --------------------------------------------------------------------------
+   1. Framed Downloads Hero Section (Matching Home, About, Services & Contact)
+   -------------------------------------------------------------------------- */
+.dl-hero-frame {
+  background-color: var(--dl-surface);
+  padding: 12px;
+}
+
+.dl-hero {
+  position: relative;
+  border-radius: 20px;
+  background-color: var(--dl-navy);
+  color: var(--color-white);
+  padding-top: clamp(9.5rem, 15vw, 11.75rem);
+  padding-bottom: clamp(3.75rem, 7vw, 5.75rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.dl-hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 85% at 88% 18%, rgba(42, 140, 140, 0.24) 0%, transparent 68%),
+    radial-gradient(46% 72% at 10% 85%, rgba(61, 174, 73, 0.16) 0%, transparent 66%),
+    linear-gradient(160deg, var(--dl-navy) 0%, var(--dl-navy-deep) 100%);
+}
+
+.dl-hero__content {
+  max-width: 720px;
+}
+
+.dl-hero__eyebrow {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dl-green);
+  margin-bottom: var(--space-4);
+}
+
+.dl-hero__title {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 5.2vw, 4.35rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.dl-hero__line {
+  display: block;
+}
+
+.dl-hero__title-accent {
+  color: var(--dl-green);
+}
+
+.dl-hero__lead {
+  margin: 0;
+  font-size: clamp(1rem, 1.25vw, 1.14rem);
+  line-height: 1.68;
+  color: var(--color-text-inverse-muted);
+  max-width: 50ch;
+}
+
+/* --------------------------------------------------------------------------
+   2. Document Library & Category Filters
+   -------------------------------------------------------------------------- */
+.dl-library {
+  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+  background-color: var(--dl-surface);
+  min-height: 460px;
+}
+
+.dl-library__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.dl-library__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--dl-navy);
+}
+
+/* Horizontal Category Filters (scrollable on narrow mobile) */
+.dl-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dl-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.dl-filter-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--dl-border);
+  background-color: var(--dl-subtle);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 100ms ease;
+}
+
+.dl-filter-btn:active {
+  transform: scale(0.97);
+}
+
+.dl-filter-btn.is-active {
+  background-color: var(--dl-navy);
+  border-color: var(--dl-green);
+  color: var(--color-white);
+  font-weight: var(--weight-semibold);
+  box-shadow: inset 0 -2px 0 0 var(--dl-green);
+}
+
+/* --------------------------------------------------------------------------
+   3. Responsive Document Grid (3 -> 2 -> 1 columns)
+   -------------------------------------------------------------------------- */
+.dl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 1.85rem);
+}
+
+.dl-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background-color: var(--dl-surface);
+  border: 1px solid var(--dl-border);
+  box-shadow: 0 8px 24px rgba(10, 27, 51, 0.04);
+  overflow: hidden;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.dl-card__thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: var(--dl-subtle);
+  border-bottom: 1px solid var(--dl-border);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dl-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dl-card__thumb-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--dl-teal);
+}
+
+.dl-card__thumb-ext {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dl-navy);
+}
+
+.dl-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(1.25rem, 2.2vw, 1.6rem);
+  gap: var(--space-3);
+}
+
+.dl-card__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dl-teal);
+}
+
+.dl-card__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.25;
+  color: var(--dl-navy);
+}
+
+.dl-card__desc {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  flex: 1;
+}
+
+.dl-card__footer {
+  padding-top: var(--space-3);
+  border-top: 1px solid #eef2ef;
+}
+
+.dl-download-btn {
+  width: 100%;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  background-color: var(--dl-navy);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  touch-action: manipulation;
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms ease,
+    transform 100ms ease;
+}
+
+.dl-download-btn:active {
+  transform: scale(0.98);
+}
+
+/* --------------------------------------------------------------------------
+   4. Empty State (When a Category Has No Supplied Documents)
+   -------------------------------------------------------------------------- */
+.dl-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+  padding: clamp(2.75rem, 6vw, 4.5rem) var(--space-6);
+  border-radius: 16px;
+  background-color: var(--dl-subtle);
+  border: 1px solid var(--dl-border);
+}
+
+.dl-empty__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--dl-surface);
+  color: var(--dl-teal);
+  border: 1px solid var(--dl-border);
+}
+
+.dl-empty__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: var(--weight-bold);
+  color: var(--dl-navy);
+}
+
+.dl-empty__desc {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+  max-width: 48ch;
+}
+
+.dl-empty__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-top: var(--space-2);
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--dl-green);
+  color: var(--dl-navy);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  touch-action: manipulation;
+  transition: background-color 180ms ease, transform 100ms ease;
+}
+
+.dl-empty__cta:active {
+  transform: scale(0.98);
+}
+
+/* --------------------------------------------------------------------------
+   Hover States (gated for fine pointers)
+   -------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  .dl-filter-btn:hover:not(.is-active) {
+    border-color: var(--dl-teal);
+    color: var(--dl-navy);
+  }
+
+  .dl-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--dl-teal);
+    box-shadow: 0 14px 32px rgba(10, 27, 51, 0.08);
+  }
+
+  .dl-download-btn:hover {
+    background-color: var(--dl-green);
+    color: var(--dl-navy);
+  }
+
+  .dl-empty__cta:hover {
+    background-color: #54c65f;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   RTL Mirroring
+   -------------------------------------------------------------------------- */
+html[dir='rtl'] .dl-empty__cta svg {
+  transform: scaleX(-1);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .dl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .dl-hero-frame {
+    padding: 8px;
+  }
+
+  .dl-hero {
+    border-radius: 16px;
+    padding-top: 8.5rem;
+    padding-bottom: 3.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .dl-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dl-empty__cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
