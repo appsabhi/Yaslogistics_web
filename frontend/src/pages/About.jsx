@@ -195,7 +195,6 @@ export default function About() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.72, delay: 0.12, ease: EASE_OUT_EXPO }}
             >
-              <p className="ab-who-story__eyebrow">{ar ? '01 / من نحن' : '01 / WHO WE ARE'}</p>
               <h2 id="ab-who-story-title">
                 <span>{ar ? 'الناس.' : 'PEOPLE.'}</span>
                 <span>{ar ? 'الغرض.' : 'PURPOSE.'}</span>
