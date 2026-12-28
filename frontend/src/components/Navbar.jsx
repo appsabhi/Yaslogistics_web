@@ -81,9 +81,13 @@ export default function Navbar() {
           {/* Center: Sculpted White Logo Notch */}
           <Link to="/" className="navbar-wing" aria-label="YAS Logistics KSA Home">
             <img
-              src="/images/yas-logistics-logo.png"
+              src="/images/yas-logistics-logo.webp"
               alt="YAS Logistics KSA"
               className="navbar-logo"
+              width="64"
+              height="64"
+              decoding="async"
+              fetchPriority="high"
             />
           </Link>
 

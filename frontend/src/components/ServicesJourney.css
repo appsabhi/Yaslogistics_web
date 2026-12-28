@@ -362,10 +362,10 @@
     top: auto;
     left: 3.5vw;
     right: 3.5vw;
-    bottom: max(14px, env(safe-area-inset-bottom));
+    bottom: max(12px, env(safe-area-inset-bottom));
     width: auto;
-    min-height: 292px;
-    padding: 18px 18px 14px;
+    min-height: 258px;
+    padding: 16px 16px 12px;
     background: #ffffff;
     border: 1px solid #d5e0e6;
     border-top: 3px solid #3dae49;

@@ -1,0 +1,262 @@
+/* ==========================================================================
+   YAS Logistics KSA — Complete Error Page System
+   Palette: Navy #0A1B33 | Green #3DAE49 | Teal #2A8C8C | White #FFFFFF
+   ========================================================================== */
+
+.err-page {
+  --err-navy: #0a1b33;
+  --err-green: #3dae49;
+  --err-teal: #2a8c8c;
+  --err-surface: #ffffff;
+  --err-subtle: #f6f8f7;
+  --err-border: #dce5df;
+
+  background-color: var(--err-surface);
+  color: var(--err-navy);
+  min-height: calc(100vh - 220px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(8.5rem, 13vw, 10.5rem);
+  padding-bottom: clamp(4rem, 7vw, 6rem);
+}
+
+.err-page--standalone {
+  min-height: 100vh;
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+
+.err-standalone-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.err-standalone-brand img {
+  height: 46px;
+  width: auto;
+}
+
+.err-standalone-brand span {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--err-navy);
+}
+
+.err-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2.5rem, 5vw, 4.75rem);
+  align-items: center;
+}
+
+.err-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.err-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--err-subtle);
+  border: 1px solid var(--err-border);
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--err-teal);
+}
+
+.err-code__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--err-green);
+}
+
+.err-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.15rem, 4.2vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--err-navy);
+}
+
+.err-title__accent {
+  display: block;
+  color: var(--err-green);
+}
+
+.err-desc {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  line-height: 1.68;
+  color: var(--color-text-secondary);
+  max-width: 48ch;
+}
+
+.err-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.err-btn {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 100ms ease;
+}
+
+.err-btn:active {
+  transform: scale(0.98);
+}
+
+.err-btn--primary {
+  border: none;
+  background-color: var(--err-green);
+  color: var(--err-navy);
+}
+
+.err-btn--secondary {
+  border: 1px solid var(--err-border);
+  background-color: var(--err-surface);
+  color: var(--err-navy);
+}
+
+/* Illustration Stage */
+.err-stage {
+  position: relative;
+  border-radius: 20px;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background:
+    radial-gradient(65% 75% at 78% 24%, rgba(42, 140, 140, 0.25) 0%, transparent 70%),
+    radial-gradient(50% 60% at 18% 82%, rgba(61, 174, 73, 0.16) 0%, transparent 68%),
+    linear-gradient(155deg, #0d2342 0%, #0a1b33 100%);
+  border: 1px solid rgba(42, 140, 140, 0.28);
+  overflow: hidden;
+}
+
+.err-stage__badge {
+  position: absolute;
+  top: 18px;
+  inset-inline-end: 20px;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.err-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.err-svg__pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: errPulse 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.err-svg__float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: errFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes errPulse {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.25;
+  }
+}
+
+@keyframes errFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .err-btn--primary:hover {
+    background-color: #54c65f;
+  }
+
+  .err-btn--secondary:hover {
+    border-color: var(--err-navy);
+    background-color: var(--err-subtle);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .err-svg__pulse,
+  .err-svg__float {
+    animation: none;
+  }
+}
+
+html[dir='rtl'] .err-btn svg {
+  transform: scaleX(-1);
+}
+
+@media (max-width: 900px) {
+  .err-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .err-stage {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 640px) {
+  .err-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .err-btn {
+    width: 100%;
+  }
+}

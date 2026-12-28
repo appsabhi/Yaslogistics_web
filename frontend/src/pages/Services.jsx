@@ -49,10 +49,15 @@ export default function Services() {
       <section className="services-hero-frame" aria-labelledby="services-hero-title">
         <div className="services-hero">
           <img
-            src="/images/services-cargo-hero.png"
+            src="/images/services-cargo-hero.webp"
+            srcSet="/images/services-cargo-hero-sm.webp 800w, /images/services-cargo-hero.webp 1600w"
+            sizes="100vw"
             alt=""
             className="services-hero__background"
+            width="1600"
+            height="898"
             aria-hidden="true"
+            decoding="async"
             fetchPriority="high"
           />
           <div className="services-hero__overlay" aria-hidden="true" />

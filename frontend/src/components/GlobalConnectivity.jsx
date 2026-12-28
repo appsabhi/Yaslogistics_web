@@ -138,9 +138,13 @@ export default function GlobalConnectivity() {
         >
           <div className="ab-world__canvas">
             <motion.img
-              src="/images/yas-dotted-world-map.png"
+              src="/images/yas-dotted-world-map.webp"
+              srcSet="/images/yas-dotted-world-map-sm.webp 800w, /images/yas-dotted-world-map.webp 1600w"
+              sizes="(max-width: 780px) 95vw, 1200px"
               alt="Dotted green world map illustrating YAS Logistics international connectivity"
               className="ab-world__img"
+              width="1600"
+              height="533"
               initial={{ scale: 1.04 }}
               whileInView={{ scale: 1 }}
               viewport={{ once: true, amount: 0.2 }}

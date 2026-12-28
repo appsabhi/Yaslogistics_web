@@ -2246,7 +2246,7 @@
 .ab-flow__steps p { max-width: 27ch; margin: 0.75rem 0 0; color: var(--color-text-secondary); font-size: var(--text-sm); line-height: 1.6; }
 
 .ab-inquiry { position: relative; isolation: isolate; min-height: min(44rem, 80vh); display: grid; align-items: end; overflow: hidden; background: var(--color-navy); color: var(--color-white); }
-.ab-inquiry__image { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(7, 26, 46, 0.92) 0%, rgba(7, 26, 46, 0.68) 48%, rgba(7, 26, 46, 0.22)), url('/images/international-container-cargo-ship-harborfreight-transportation-shipping-ai-generative.jpg') center / cover; filter: saturate(0.75) contrast(1.1); }
+.ab-inquiry__image { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(7, 26, 46, 0.92) 0%, rgba(7, 26, 46, 0.68) 48%, rgba(7, 26, 46, 0.22)), url('/images/international-container-cargo-ship-harborfreight-transportation-shipping-ai-generative.webp') center / cover; filter: saturate(0.75) contrast(1.1); }
 .ab-inquiry__inner { width: 100%; padding-top: clamp(8rem, 18vw, 14rem); padding-bottom: clamp(3rem, 7vw, 6rem); }
 .ab-inquiry p { color: var(--color-light-green); }
 .ab-inquiry h2 { max-width: 10ch; color: var(--color-white); font-size: clamp(3rem, 6vw, 6.75rem); line-height: 0.9; }
@@ -2911,7 +2911,7 @@
   overflow: hidden;
   background-image:
     linear-gradient(rgba(7, 26, 46, 0.08), rgba(7, 26, 46, 0.12)),
-    url('/images/aerial-view-container-cargo-ship-sea.jpg');
+    url('/images/aerial-view-container-cargo-ship-sea.webp');
   background-size: cover;
   background-position: 0 0;
   background-repeat: no-repeat;

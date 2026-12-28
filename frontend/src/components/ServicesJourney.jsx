@@ -924,12 +924,13 @@ export default function ServicesJourney() {
         arm.rotation.z = -gateOpen * 1.32;
         gateLight.material.color.setHex(gateOpen > 0.5 ? GR : NAVY_SOFT);
 
-        // Anchor initial camera framing right on the Customs diorama (z = 12) so there is zero
-        // empty white gap at the top, then blend seamlessly into cz = u * 30 by u = 0.55.
-        const lookBase = Math.max(cz, 10.5 * (1 - smoothstep(u / 0.55)));
+        // Anchor initial camera framing on the Customs diorama (z = 12) so there is zero
+        // empty white gap at the top (especially on mobile), then blend into cz = u * 30.
+        const customsHold = 1 - smoothstep((u - 0.12) / 0.48);
+        const lookBase = Math.max(cz, 12 * customsHold);
         const look =
           lookBase +
-          (mob ? ((W * (viewEl.clientHeight || 1)) / Math.max(1, viewEl.clientWidth)) * 0.16 : 0);
+          (mob ? ((W * (viewEl.clientHeight || 1)) / Math.max(1, viewEl.clientWidth)) * 0.25 : 0);
         camera.position.set(0, 40, look + 30);
         camera.lookAt(0, 0, look);
         sun.position.set(-14, 30, lookBase + 8);

@@ -166,7 +166,12 @@ export default function YasApproach() {
             <div ref={seaRef} className="yas-approach__sea" aria-hidden="true">
               <div ref={boatRef} className="yas-approach__boat">
                 <div ref={wakeRef} className="yas-approach__wake" />
-                <img src="/images/yas-approach-ship.webp" alt="" />
+                <img
+                  src="/images/yas-approach-ship.webp"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
                 <svg viewBox="0 0 598 116" preserveAspectRatio="none">
                   <path
                     ref={routeRef}

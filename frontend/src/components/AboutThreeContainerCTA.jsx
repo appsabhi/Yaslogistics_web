@@ -27,6 +27,51 @@ const FACES = [
   [[1377, 0, 1], [IW, 0, 1], [IW, 941, 1], [1545, 941, 1], [1377, 855, 1]],
 ];
 
+const FALLBACK_GRADIENT =
+  'radial-gradient(circle at 50% 48%, #0c3d3f 0%, #062528 52%, #041a1d 100%)';
+
+function loadImageCandidate(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.decoding = 'async';
+
+    const finalize = () => {
+      if (img.naturalWidth <= 0) {
+        reject(new Error(`Image loaded with zero width: ${src}`));
+        return;
+      }
+      if (typeof img.decode === 'function') {
+        img.decode().then(
+          () => resolve(img),
+          () => resolve(img),
+        );
+      } else {
+        resolve(img);
+      }
+    };
+
+    img.onload = finalize;
+    img.onerror = () => reject(new Error(`Failed to load image: ${src}`));
+    img.src = src;
+
+    if (img.complete && img.naturalWidth > 0) {
+      finalize();
+    }
+  });
+}
+
+async function loadDecodedImage(sources) {
+  for (const src of sources) {
+    try {
+      const img = await loadImageCandidate(src);
+      return { img, src };
+    } catch {
+      // Try next fallback source
+    }
+  }
+  return null;
+}
+
 export default function AboutThreeContainerCTA() {
   const { lang } = useLanguage();
   const ar = lang === 'ar';
@@ -42,6 +87,7 @@ export default function AboutThreeContainerCTA() {
 
     const gl = canvas.getContext('webgl', { antialias: false });
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cancelled = false;
     let target = 0;
     let progress = 0;
     let velocity = 0;
@@ -52,6 +98,13 @@ export default function AboutThreeContainerCTA() {
     let uniforms = {};
     let vertexCount = 0;
     let ready = false;
+    let loadedAsset = null;
+
+    const applyCssFallback = (src) => {
+      canvas.style.backgroundImage = src ? `url('${src}')` : FALLBACK_GRADIENT;
+      canvas.style.backgroundPosition = 'center';
+      canvas.style.backgroundSize = 'cover';
+    };
 
     const read = () => {
       const rect = track.getBoundingClientRect();
@@ -61,70 +114,102 @@ export default function AboutThreeContainerCTA() {
       );
     };
 
-    const init = (image) => {
-      program = gl.createProgram();
+    const cleanupWebGL = () => {
+      ready = false;
+      if (!gl) return;
+      if (texture) {
+        gl.deleteTexture(texture);
+        texture = null;
+      }
+      if (buffer) {
+        gl.deleteBuffer(buffer);
+        buffer = null;
+      }
+      if (program) {
+        gl.deleteProgram(program);
+        program = null;
+      }
+    };
 
-      [
+    const init = (image) => {
+      if (!gl || gl.isContextLost()) return false;
+      try {
+        program = gl.createProgram();
+        if (!program) return false;
+
         [
-          gl.VERTEX_SHADER,
-          `attribute vec3 a;uniform vec2 view;uniform float cam,s;varying vec2 t;
+          [
+            gl.VERTEX_SHADER,
+            `attribute vec3 a;uniform vec2 view;uniform float cam,s;varying vec2 t;
 void main(){t=a.xy/vec2(${IW}.,${IH}.);vec2 o=vec2(829.,480.),m=vec2(${IW}.,${IH}.)*.5;float w=a.z-cam;
 vec2 q=((o-m)*w+(a.xy-o)*a.z)*s*2./view;gl_Position=vec4(q.x,-q.y,w-.1,w);}`,
-        ],
-        [
-          gl.FRAGMENT_SHADER,
-          `precision mediump float;uniform sampler2D img;uniform float dim;varying vec2 t;
+          ],
+          [
+            gl.FRAGMENT_SHADER,
+            `precision mediump float;uniform sampler2D img;uniform float dim;varying vec2 t;
 void main(){gl_FragColor=vec4(texture2D(img,t).rgb*(1.-dim),1.);}`,
-        ],
-      ].forEach(([type, source]) => {
-        const shader = gl.createShader(type);
-        gl.shaderSource(shader, source);
-        gl.compileShader(shader);
-        gl.attachShader(program, shader);
-        gl.deleteShader(shader);
-      });
+          ],
+        ].forEach(([type, source]) => {
+          const shader = gl.createShader(type);
+          gl.shaderSource(shader, source);
+          gl.compileShader(shader);
+          gl.attachShader(program, shader);
+          gl.deleteShader(shader);
+        });
 
-      gl.linkProgram(program);
-      gl.useProgram(program);
-
-      const data = [];
-      FACES.forEach((face) => {
-        for (let i = 1; i < face.length - 1; i += 1) {
-          data.push(...face[0], ...face[i], ...face[i + 1]);
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+          cleanupWebGL();
+          return false;
         }
-      });
-      vertexCount = data.length / 3;
+        gl.useProgram(program);
 
-      buffer = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+        const data = [];
+        FACES.forEach((face) => {
+          for (let i = 1; i < face.length - 1; i += 1) {
+            data.push(...face[0], ...face[i], ...face[i + 1]);
+          }
+        });
+        vertexCount = data.length / 3;
 
-      const position = gl.getAttribLocation(program, 'a');
-      gl.enableVertexAttribArray(position);
-      gl.vertexAttribPointer(position, 3, gl.FLOAT, false, 0, 0);
+        buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
 
-      texture = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, texture);
-      [
-        [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
-        [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
-        [gl.TEXTURE_MIN_FILTER, gl.LINEAR],
-      ].forEach(([key, value]) => gl.texParameteri(gl.TEXTURE_2D, key, value));
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
+        const position = gl.getAttribLocation(program, 'a');
+        gl.enableVertexAttribArray(position);
+        gl.vertexAttribPointer(position, 3, gl.FLOAT, false, 0, 0);
 
-      ['view', 'cam', 's', 'dim'].forEach((key) => {
-        uniforms[key] = gl.getUniformLocation(program, key);
-      });
-      ready = true;
+        texture = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        [
+          [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
+          [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+          [gl.TEXTURE_MIN_FILTER, gl.LINEAR],
+        ].forEach(([key, value]) => gl.texParameteri(gl.TEXTURE_2D, key, value));
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
+
+        uniforms = {};
+        ['view', 'cam', 's', 'dim'].forEach((key) => {
+          uniforms[key] = gl.getUniformLocation(program, key);
+        });
+        ready = true;
+        return true;
+      } catch {
+        cleanupWebGL();
+        return false;
+      }
     };
 
     const draw = () => {
       cta.classList.toggle('is-visible', progress > 0.78);
-      if (!ready || !gl) return;
+      if (!ready || !gl || gl.isContextLost()) return;
 
       const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
+      if (width <= 0 || height <= 0) return;
+
       if (
         canvas.width !== Math.round(width * pixelRatio) ||
         canvas.height !== Math.round(height * pixelRatio)
@@ -155,16 +240,47 @@ void main(){gl_FragColor=vec4(texture2D(img,t).rgb*(1.-dim),1.);}`,
       frameId = window.requestAnimationFrame(tick);
     };
 
-    if (!gl) {
-      canvas.style.backgroundImage =
-        "url('/images/yas-about-container-reference.jpg')";
-      canvas.style.backgroundPosition = 'center';
-      canvas.style.backgroundSize = 'cover';
-    } else {
-      const image = new Image();
-      image.onload = () => init(image);
-      image.src = '/images/yas-about-container-reference.jpg';
-    }
+    const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
+    const sources = isMobile
+      ? [
+          '/images/yas-about-container-reference-sm.webp',
+          '/images/yas-about-container-reference.webp',
+          '/images/yas-about-container-reference.jpg',
+        ]
+      : [
+          '/images/yas-about-container-reference.webp',
+          '/images/yas-about-container-reference.jpg',
+        ];
+
+    const onContextLost = (event) => {
+      event.preventDefault();
+      ready = false;
+      applyCssFallback(loadedAsset ? loadedAsset.src : sources[0]);
+    };
+
+    const onContextRestored = () => {
+      if (cancelled || !loadedAsset) return;
+      if (!init(loadedAsset.img)) {
+        applyCssFallback(loadedAsset.src);
+      }
+    };
+
+    canvas.addEventListener('webglcontextlost', onContextLost);
+    canvas.addEventListener('webglcontextrestored', onContextRestored);
+
+    loadDecodedImage(sources).then((result) => {
+      if (cancelled) return;
+      if (!result) {
+        applyCssFallback(null);
+        return;
+      }
+      loadedAsset = result;
+      // Set CSS background immediately so the container is visible even before WebGL draws or if WebGL fails
+      applyCssFallback(result.src);
+      if (gl) {
+        init(result.img);
+      }
+    });
 
     window.addEventListener('scroll', read, { passive: true });
     window.addEventListener('resize', read);
@@ -173,14 +289,13 @@ void main(){gl_FragColor=vec4(texture2D(img,t).rgb*(1.-dim),1.);}`,
     tick();
 
     return () => {
+      cancelled = true;
       window.removeEventListener('scroll', read);
       window.removeEventListener('resize', read);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
       window.cancelAnimationFrame(frameId);
-      if (gl) {
-        if (texture) gl.deleteTexture(texture);
-        if (buffer) gl.deleteBuffer(buffer);
-        if (program) gl.deleteProgram(program);
-      }
+      cleanupWebGL();
     };
   }, []);
 

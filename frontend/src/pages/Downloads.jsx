@@ -1,11 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Download, FileText, FolderOpen } from 'lucide-react';
+import DownloadsHeroReveal from '../components/DownloadsHeroReveal';
 import { useLanguage } from '../context/LanguageContext';
 import './Downloads.css';
-
-const EASE_OUT_EXPO = [0.16, 1, 0.3, 1];
 
 /**
  * Organised Document Registry
@@ -36,11 +34,11 @@ const CATEGORIES = [
 const COPY = {
   en: {
     heroAria: 'YAS Logistics Resource Centre',
-    eyebrow: 'RESOURCE CENTRE',
-    heroLine1: 'YOUR RESOURCES.',
-    heroLine2: 'ALL IN ONE PLACE.',
+    heroLine1: 'EXPLORE YAS.',
+    heroLine2: 'KNOW US BETTER',
     heroDesc:
-      'Explore our company documents, service brochures and essential logistics resources.',
+      'Company profiles, service guides and essential documents — all in one place.',
+    docFoot: 'Kingdom of Saudi Arabia',
     sectionHeading: 'EXPLORE OUR DOCUMENTS',
     filterAria: 'Filter documents by category',
     downloadBtn: 'DOWNLOAD',
@@ -53,11 +51,11 @@ const COPY = {
   },
   ar: {
     heroAria: 'مركز موارد ياس للخدمات اللوجستية',
-    eyebrow: 'مركز الموارد',
-    heroLine1: 'مواردك اللوجستية.',
-    heroLine2: 'في مكان واحد.',
+    heroLine1: 'استكشف ياس.',
+    heroLine2: 'تعرّف علينا أكثر',
     heroDesc:
-      'استكشف مستندات الشركة وكتيبات الخدمات والموارد اللوجستية الأساسية.',
+      'الملفات التعريفية للشركة وأدلة الخدمات والمستندات الأساسية — كل ذلك في مكان واحد.',
+    docFoot: 'المملكة العربية السعودية',
     sectionHeading: 'تصفح مستنداتنا',
     filterAria: 'تصفية المستندات حسب الفئة',
     downloadBtn: 'تحميل',
@@ -74,7 +72,6 @@ export default function Downloads() {
   const { lang } = useLanguage();
   const ar = lang === 'ar';
   const c = COPY[lang] || COPY.en;
-  const reduceMotion = useReducedMotion();
 
   const [activeCategory, setActiveCategory] = useState('all');
 
@@ -85,28 +82,8 @@ export default function Downloads() {
 
   return (
     <div className="dl-page">
-      {/* 1. Framed Downloads Hero Section */}
-      <section className="dl-hero-frame" aria-label={c.heroAria}>
-        <div className="dl-hero">
-          <div className="dl-hero__backdrop" aria-hidden="true" />
-
-          <div className="container">
-            <motion.div
-              className="dl-hero__content"
-              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-            >
-              <span className="dl-hero__eyebrow">{c.eyebrow}</span>
-              <h1 className="dl-hero__title">
-                <span className="dl-hero__line">{c.heroLine1}</span>
-                <span className="dl-hero__line dl-hero__title-accent">{c.heroLine2}</span>
-              </h1>
-              <p className="dl-hero__lead">{c.heroDesc}</p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
+      {/* 1. Scroll-Controlled Document Reveal Hero */}
+      <DownloadsHeroReveal copy={c} ar={ar} />
 
       {/* 2. Document Categories & Responsive Library */}
       <section className="dl-library" aria-labelledby="dl-section-heading">

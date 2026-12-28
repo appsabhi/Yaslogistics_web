@@ -3,7 +3,10 @@ import { ArrowDown } from 'lucide-react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-const SHIPYARD_PRIMARY = '/images/Panoramic Container Port with Gantry Cranes.webp';
+const SHIPYARD_PRIMARY =
+  '/images/international-container-cargo-ship-harborfreight-transportation-shipping-ai-generative.webp';
+const SHIPYARD_SM =
+  '/images/international-container-cargo-ship-harborfreight-transportation-shipping-ai-generative-sm.webp';
 const SHIPYARD_FALLBACK =
   '/images/international-container-cargo-ship-harborfreight-transportation-shipping-ai-generative.jpg';
 
@@ -530,10 +533,18 @@ export default function ContactHeroReveal({ copy }) {
         >
           <img
             src={bgSrc}
+            srcSet={
+              bgSrc === SHIPYARD_PRIMARY
+                ? `${SHIPYARD_SM} 800w, ${SHIPYARD_PRIMARY} 1600w`
+                : undefined
+            }
+            sizes="100vw"
             alt=""
             className="ct-hero__shipyard-img"
+            width="1600"
+            height="1067"
             onError={handleImageError}
-            loading="eager"
+            loading="lazy"
             decoding="async"
           />
           <div className="ct-hero__shipyard-scrim" />

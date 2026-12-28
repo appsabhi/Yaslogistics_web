@@ -84,7 +84,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: url('/images/yas-approach-sea.jpg') repeat;
+  background: url('/images/yas-approach-sea.webp') repeat;
 }
 
 .yas-approach__sea::after {

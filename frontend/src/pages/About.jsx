@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { FileCheck2, Plane, Ship, Truck } from 'lucide-react';
 import MissionVision from '../components/MissionVision';
@@ -76,6 +76,21 @@ export default function About() {
   const heroRef = useRef(null);
   const mosaicRef = useRef(null);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const src =
+      window.innerWidth <= 768
+        ? '/images/yas-about-container-reference-sm.webp'
+        : '/images/yas-about-container-reference.webp';
+    const preloadImg = new Image();
+    preloadImg.decoding = 'async';
+    preloadImg.src = src;
+    return () => {
+      preloadImg.onload = null;
+      preloadImg.onerror = null;
+    };
+  }, []);
+
   const { scrollYProgress: heroScroll } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
@@ -132,9 +147,13 @@ export default function About() {
                   <i />
                 </div>
                 <img
-                  src="/images/about-hanging-container.png"
+                  src="/images/about-hanging-container.webp"
+                  srcSet="/images/about-hanging-container-sm.webp 720w, /images/about-hanging-container.webp 1400w"
+                  sizes="(max-width: 780px) 90vw, 900px"
                   alt="YAS Logistics green corrugated shipping container suspended by a crane hook"
                   className="ab-hero__container-img"
+                  width="1400"
+                  height="887"
                   loading="eager"
                   decoding="async"
                   fetchPriority="high"
@@ -158,8 +177,12 @@ export default function About() {
               transition={{ duration: 0.9, ease: EASE_OUT_EXPO }}
             >
               <img
-                src="/images/cargo-ship-and-crane-at-port.png"
+                src="/images/cargo-ship-and-crane-at-port.webp"
+                srcSet="/images/cargo-ship-and-crane-at-port-sm.webp 720w, /images/cargo-ship-and-crane-at-port.webp 1400w"
+                sizes="(max-width: 960px) 100vw, 50vw"
                 alt="Cargo ship with a port crane handling a shipping container"
+                width="1400"
+                height="700"
                 loading="lazy"
                 decoding="async"
               />

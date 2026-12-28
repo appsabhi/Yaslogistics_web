@@ -355,9 +355,13 @@ export default function Home() {
     >
       <div className="k-hero__backdrop" aria-hidden="true">
         <img
-          src="/images/cargo-truck-driving-past-cargo-ship-airplane-sunset.jpg"
+          src="/images/cargo-truck-driving-past-cargo-ship-airplane-sunset.webp"
+          srcSet="/images/cargo-truck-driving-past-cargo-ship-airplane-sunset-sm.webp 800w, /images/cargo-truck-driving-past-cargo-ship-airplane-sunset.webp 1600w"
+          sizes="100vw"
           alt=""
           className="k-hero__photo"
+          width="1600"
+          height="1067"
           loading="eager"
           decoding="async"
           fetchPriority="high"
@@ -470,9 +474,13 @@ export default function Home() {
             transition={{ duration: 1.5, delay: 0.1, ease: EASE_OUT_EXPO }}
           >
             <img
-              src="/images/international-container-cargo-ship-harborfreight-transportation-shipping-ai-generative.jpg"
+              src="/images/international-container-cargo-ship-harborfreight-transportation-shipping-ai-generative.webp"
+              srcSet="/images/international-container-cargo-ship-harborfreight-transportation-shipping-ai-generative-sm.webp 800w, /images/international-container-cargo-ship-harborfreight-transportation-shipping-ai-generative.webp 1600w"
+              sizes="(max-width: 960px) 100vw, 55vw"
               alt="International container ship docked at freight harbor"
               className="intro-photo"
+              width="1600"
+              height="1067"
               loading="lazy"
               decoding="async"
             />

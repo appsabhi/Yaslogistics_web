@@ -1,11 +1,15 @@
 const path = require('path');
 const fs = require('fs');
+const crypto = require('crypto');
 const express = require('express');
 const cors = require('cors');
+const { Resend } = require('resend');
 require('dotenv').config({ path: path.resolve(__dirname, '.env') });
+require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 require('dotenv').config();
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = Number(process.env.PORT) || 5000;
 const HOST = process.env.HOST || '0.0.0.0';
 const NODE_ENV = process.env.NODE_ENV || 'development';
@@ -65,6 +69,18 @@ app.use((req, res, next) => {
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 
+// Optional explicit maintenance mode gate (only active when MAINTENANCE_MODE=true)
+app.use('/api', (req, res, next) => {
+  if (process.env.MAINTENANCE_MODE === 'true') {
+    return res.status(503).json({
+      status: 'error',
+      code: 503,
+      message: 'Service temporarily unavailable for scheduled maintenance.',
+    });
+  }
+  return next();
+});
+
 // API health-check endpoint
 app.get('/api/health', (req, res) => {
   res.status(200).json({
@@ -73,6 +89,153 @@ app.get('/api/health', (req, res) => {
     environment: NODE_ENV,
     timestamp: new Date().toISOString(),
   });
+});
+
+// Rate limiting & duplicate-submission protection for /api/contact
+const RATE_WINDOW_MS = 15 * 60 * 1000;
+const RATE_MAX_REQUESTS = 5;
+const DUPLICATE_WINDOW_MS = 60 * 1000;
+const contactRateStore = new Map();
+const recentSubmissionHashes = new Map();
+
+function pruneExpiredEntries(store, now, ttlMs) {
+  for (const [key, entry] of store.entries()) {
+    const ts = typeof entry === 'number' ? entry : entry.resetAt;
+    if (now >= ts + ttlMs) {
+      store.delete(key);
+    }
+  }
+}
+
+// Live Contact Form endpoint (Resend)
+app.post('/api/contact', async (req, res) => {
+  const now = Date.now();
+  pruneExpiredEntries(contactRateStore, now, 0);
+  pruneExpiredEntries(recentSubmissionHashes, now, DUPLICATE_WINDOW_MS);
+
+  const clientIp = req.ip || req.socket?.remoteAddress || 'unknown';
+  const rateEntry = contactRateStore.get(clientIp);
+  if (rateEntry && now < rateEntry.resetAt) {
+    if (rateEntry.count >= RATE_MAX_REQUESTS) {
+      return res.status(429).json({
+        status: 'error',
+        message: 'Too many inquiries submitted. Please wait a few minutes before trying again.',
+      });
+    }
+    rateEntry.count += 1;
+  } else {
+    contactRateStore.set(clientIp, { count: 1, resetAt: now + RATE_WINDOW_MS });
+  }
+
+  const body = req.body || {};
+  const honeypot = typeof body.website === 'string' ? body.website.trim() : '';
+  if (honeypot) {
+    return res.status(400).json({
+      status: 'error',
+      message: 'Invalid submission.',
+    });
+  }
+
+  const name = typeof body.name === 'string' ? body.name.trim() : '';
+  const email = typeof body.email === 'string' ? body.email.trim() : '';
+  const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
+  const message = typeof body.message === 'string' ? body.message.trim() : '';
+
+  if (!name || name.length < 2 || name.length > 120) {
+    return res.status(400).json({
+      status: 'error',
+      message: 'Please provide a valid full name (2 to 120 characters).',
+    });
+  }
+
+  if (!email || email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({
+      status: 'error',
+      message: 'Please provide a valid email address.',
+    });
+  }
+
+  if (phone.length > 40) {
+    return res.status(400).json({
+      status: 'error',
+      message: 'Phone number must be 40 characters or fewer.',
+    });
+  }
+
+  if (!message || message.length < 10 || message.length > 5000) {
+    return res.status(400).json({
+      status: 'error',
+      message: 'Please provide shipment details or a message (10 to 5000 characters).',
+    });
+  }
+
+  const payloadHash = crypto
+    .createHash('sha256')
+    .update(`${email.toLowerCase()}|${message}`)
+    .digest('hex');
+
+  const lastSentAt = recentSubmissionHashes.get(payloadHash);
+  if (lastSentAt && now - lastSentAt < DUPLICATE_WINDOW_MS) {
+    return res.status(429).json({
+      status: 'error',
+      message: 'This inquiry was just submitted. Please wait before sending it again.',
+    });
+  }
+
+  const apiKey = (process.env.RESEND_API_KEY || '').trim();
+  const fromEmail = (
+    process.env.CONTACT_FROM_EMAIL || 'YAS Logistics <website@yaslogisticsksa.com>'
+  ).trim();
+  const toEmail = (process.env.CONTACT_TO_EMAIL || 'info@yaslogisticsksa.com').trim();
+
+  if (!apiKey || !fromEmail || !toEmail) {
+    return res.status(503).json({
+      status: 'error',
+      message: 'Email service is not configured on the server yet. Please contact us directly by phone or email.',
+    });
+  }
+
+  const resend = new Resend(apiKey);
+  const safeName = name.replace(/[\r\n]+/g, ' ');
+
+  try {
+    const { data, error } = await resend.emails.send({
+      from: fromEmail,
+      to: [toEmail],
+      replyTo: email,
+      template: {
+        id: 'customer-inquiry-notification',
+        variables: {
+          CUSTOMER_NAME: safeName,
+          CUSTOMER_EMAIL: email,
+          CUSTOMER_PHONE: phone || 'Not provided',
+          CUSTOMER_MESSAGE: message,
+        },
+      },
+    });
+
+    if (error || !data?.id) {
+      console.error('[Resend Error]', error || 'No message ID returned');
+      return res.status(502).json({
+        status: 'error',
+        message: 'Unable to deliver your inquiry right now. Please try again or email info@yaslogisticsksa.com directly.',
+      });
+    }
+
+    recentSubmissionHashes.set(payloadHash, now);
+
+    return res.status(200).json({
+      status: 'ok',
+      message: 'Your inquiry has been delivered to YAS Logistics KSA.',
+      id: data.id,
+    });
+  } catch (err) {
+    console.error('[Resend Exception]', err.message);
+    return res.status(502).json({
+      status: 'error',
+      message: 'Unable to deliver your inquiry right now. Please try again or email info@yaslogisticsksa.com directly.',
+    });
+  }
 });
 
 // Unknown API routes return JSON 404
@@ -86,9 +249,29 @@ app.use('/api', (req, res) => {
 // Serve built React frontend in production when frontend/dist is present
 const frontendDistPath = path.resolve(__dirname, '../frontend/dist');
 if (fs.existsSync(frontendDistPath)) {
-  app.use(express.static(frontendDistPath));
+  app.use(
+    '/assets',
+    express.static(path.join(frontendDistPath, 'assets'), {
+      maxAge: '1y',
+      immutable: true,
+    })
+  );
+  app.use(
+    '/images',
+    express.static(path.join(frontendDistPath, 'images'), {
+      maxAge: '30d',
+    })
+  );
+  app.use(
+    '/fonts',
+    express.static(path.join(frontendDistPath, 'fonts'), {
+      maxAge: '30d',
+    })
+  );
+  app.use(express.static(frontendDistPath, { index: false }));
 
   app.get('*', (req, res) => {
+    res.setHeader('Cache-Control', 'no-cache');
     res.sendFile(path.join(frontendDistPath, 'index.html'));
   });
 } else {

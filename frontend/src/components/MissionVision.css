@@ -201,6 +201,12 @@
   .mv__line--v { display: none; }
 }
 
+@media (max-width: 768px) {
+  .mv {
+    padding-top: clamp(2.25rem, 5vw, 3rem);
+  }
+}
+
 /* --------------------------------------------------------------------------
    Reduced motion: remove clip-path animations
    -------------------------------------------------------------------------- */

@@ -22,9 +22,13 @@ export default function Footer() {
           <div className="footer__brand-col">
             <Link to="/" className="footer__brand" aria-label="YAS Logistics KSA Home">
               <img
-                src="/images/yas-logistics-logo.png"
+                src="/images/yas-logistics-logo.webp"
                 alt="YAS Logistics KSA"
                 className="footer__logo"
+                width="72"
+                height="72"
+                loading="lazy"
+                decoding="async"
               />
             </Link>
             <p className="footer__tagline">{t('footer.tagline')}</p>

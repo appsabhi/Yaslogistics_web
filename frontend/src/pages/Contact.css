@@ -278,6 +278,31 @@
   transition: color 180ms ease;
 }
 
+.ct-info-block__phones {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ct-info-block__landline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+}
+
+.ct-info-block__subtag {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(42, 140, 140, 0.12);
+  color: var(--ct-teal);
+}
+
 /* --------------------------------------------------------------------------
    3. Spacious Two-Column Contact Form Section
    -------------------------------------------------------------------------- */
@@ -398,6 +423,26 @@ html[dir='rtl'] .ct-container-visual__img {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+}
+
+.ct-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ct-form__error-banner {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(180, 35, 24, 0.28);
+  background-color: #fff6f5;
+  color: #b42318;
+  font-size: var(--text-sm);
+  line-height: 1.5;
 }
 
 .ct-form__row {
@@ -778,7 +823,8 @@ html[dir='rtl'] .ct-container-visual__img {
     color: var(--color-white);
   }
 
-  .ct-info-block--link:hover .ct-info-block__value {
+  .ct-info-block--link:hover .ct-info-block__value,
+  .ct-info-block__value--link:hover {
     color: var(--ct-teal);
   }
 
