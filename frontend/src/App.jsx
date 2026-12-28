@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import ErrorBoundary from './components/ErrorBoundary';
+import InitialLoader from './components/InitialLoader';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import About from './pages/About';
@@ -30,6 +31,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
+      <InitialLoader />
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
