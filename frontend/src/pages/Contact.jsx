@@ -135,9 +135,9 @@ const COPY = {
       'إعمار سكوير، الفيحاء G653+FFC، الهلال 2 - محل 19، برج B، جدة 22241، المملكة العربية السعودية',
 
     formSectionKicker: 'تواصل معنا',
-    headingLine1: 'نَحْنُ دَائِماً',
-    headingLine2: 'مُنْفَتِحُونَ',
-    headingLine3: 'لِلسَّمَاعِ مِنْكُمْ.',
+    headingLine1: 'لِنَتَحَدَّث',
+    headingLine2: 'حول',
+    headingLine3: 'شحنة',
     containerAlt: 'حاوية شحن مفتوحة الأبواب معبأة بصناديق البضائع',
 
     formTitle: 'أرسل استفسار شحن',

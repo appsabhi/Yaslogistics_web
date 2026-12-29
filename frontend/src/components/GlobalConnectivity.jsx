@@ -89,7 +89,7 @@ const AR_NOTES = {
   },
   '03': {
     title: 'جاهزية التخليص',
-    desc: 'إعداد وثائق الاستيراد والتصدير مسبقًا لضمان انسيابية وصول الشحنات.',
+    desc: 'ضمان دقة وثائق الاستيراد والتصدير؛ لتحقيق كفاءة التخليص الجمركي وموثوقية خدمات الشحن في المملكة العربية السعودية.',
   },
 };
 
@@ -124,8 +124,8 @@ export default function GlobalConnectivity() {
             transition={{ duration: 0.65, delay: 0.1, ease: EASE_OUT_EXPO }}
           >
             {ar
-              ? 'تربط ياس للخدمات اللوجستية المملكة بالأسواق التجارية عالميًا، وتنسق الشحن البري والبحري والجوي والوثائق الجمركية عبر الممرات الدولية.'
-              : ''}
+              ? 'تربط شركة "ياس للخدمات اللوجستية"  في المملكة العربية السعودية الشركاتِ داخل المملكة بالأسواق العالمية، حيث توفر خدمات موثوقة في النقل البري، والشحن البحري، والشحن الجوي، والتخليص الجمركي، لضمان انسيابية حركة الشحنات عبر الحدود.'
+              : 'YAS Logistics KSA connects businesses across Saudi Arabia with markets worldwide, offering reliable road transport, sea freight, air cargo and customs clearance to keep shipments moving smoothly across borders.'}
           </motion.p>
         </div>
 
