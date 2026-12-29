@@ -275,7 +275,7 @@ html[dir='rtl'] .dl-stack {
   color: var(--color-text-secondary);
 }
 
-/* Horizontal Category Filters (scrollable on narrow mobile) */
+/* Horizontal Category Filters (wraps cleanly on desktop, scrollable on mobile) */
 .dl-filters {
   display: flex;
   align-items: center;
@@ -284,6 +284,14 @@ html[dir='rtl'] .dl-stack {
   padding-bottom: 4px;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 960px) {
+  .dl-filters {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
 }
 
 .dl-filters::-webkit-scrollbar {

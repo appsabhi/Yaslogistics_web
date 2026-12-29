@@ -12,6 +12,7 @@
   "footer": {
     "tagline": "Road services, sea freight, air freight, and customs clearance across the Kingdom of Saudi Arabia.",
     "navTitle": "Navigation",
+    "servicesTitle": "Services",
     "contactTitle": "Connect With Us",
     "country": "Kingdom of Saudi Arabia",
     "inquiry": "Send an Inquiry",
@@ -21,20 +22,21 @@
   },
   "services": {
     "heroEyebrow": "OUR SERVICES",
-    "heroHeading": "BEYOND EVERY BORDER.",
-    "heroDescription": "Reliable local and international logistics solutions, connecting businesses through seamless road, sea and air transportation.",
+    "heroHeading": "BEYOND EVERY BORDER",
+    "heroDescription": "Reliable local and international logistics solutions, connecting businesses through efficient road, sea, and air transportation.",
     "journeyAria": "YAS Logistics end-to-end services journey",
     "canvasAria": "Architectural miniature 3D logistics journey from customs clearance through road, sea, and air freight",
     "keyCapabilities": "Key Capabilities",
     "gateRelease": "Gate Release",
+    "requestQuote": "Request a Quote",
     "items": {
       "customs": {
         "num": "01",
         "short": "Customs",
         "phase": "Inspection",
         "label": "Customs Clearance",
-        "headline": "Smooth Clearance. Seamless Movement.",
-        "desc": "Navigate complex customs procedures with confidence. Our customs clearance support helps manage documentation, regulatory requirements and shipment processing, ensuring cargo moves through borders with greater efficiency and fewer delays.",
+        "headline": "Smooth Clearance, Seamless Movement",
+        "desc": "We help make international shipping easier with reliable customs clearance services. From import and export documentation to customs declarations and regulatory requirements, we help keep your cargo moving across borders with fewer complications.",
         "capabilities": [
           "Import & Export Documentation",
           "Customs Declaration & Processing",
@@ -47,8 +49,8 @@
         "short": "Road",
         "phase": "Overland",
         "label": "Road Freight",
-        "headline": "Reliable Roads. Connected Destinations.",
-        "desc": "Move your cargo confidently across local and international routes with dependable road transportation solutions. From full truckload shipments to flexible cargo movements, we focus on reliable delivery, efficient route planning and consistent shipment coordination.",
+        "headline": "Reliable Roads, Connected Destinations",
+        "desc": "We make cargo transportation easier with dependable road freight and road transport services. Whether you need a full truckload (FTL) or less-than-truckload (LTL), we coordinate domestic and cross-border shipments with careful route planning and reliable delivery support.",
         "capabilities": [
           "Full Truckload (FTL)",
           "Less Than Truckload (LTL)",
@@ -61,8 +63,8 @@
         "short": "Sea",
         "phase": "Maritime",
         "label": "Sea Freight",
-        "headline": "Global Reach. Efficient Ocean Transport.",
-        "desc": "Connect your business to international markets through dependable ocean freight solutions. We coordinate containerised cargo movements, optimise shipping arrangements and support your supply chain with flexible sea transportation options.",
+        "headline": "Global Reach, Efficient Ocean Transport",
+        "desc": "We help businesses move their goods across international markets with reliable sea freight services. Whether you're shipping a full container (FCL) or sharing container space (LCL), we coordinate import and export shipments and port arrangements to keep your cargo moving smoothly.",
         "capabilities": [
           "Full Container Load (FCL)",
           "Less than Container Load (LCL)",
@@ -75,8 +77,8 @@
         "short": "Air",
         "phase": "Departure",
         "label": "Air Freight",
-        "headline": "Faster Connections. Worldwide Reach.",
-        "desc": "Keep time-sensitive cargo moving with efficient international air freight solutions. From shipment planning to airport coordination, we help businesses connect with global destinations through reliable and responsive air transportation.",
+        "headline": "Faster Connections, Worldwide Reach",
+        "desc": "We help businesses send cargo around the world with reliable air freight services. From international air cargo to time-sensitive shipments, we coordinate flight arrangements, airport handling and documentation to keep your goods moving smoothly.",
         "capabilities": [
           "International Air Cargo",
           "Express & Time-Sensitive Shipments",

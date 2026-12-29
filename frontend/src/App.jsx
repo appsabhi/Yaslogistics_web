@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import ErrorBoundary from './components/ErrorBoundary';
 import InitialLoader from './components/InitialLoader';
 import Layout from './components/Layout';
+import SeoHead from './components/SeoHead';
 import Home from './pages/Home';
 import About from './pages/About';
 import Services from './pages/Services';
@@ -26,11 +27,17 @@ export default function App() {
   }, [pathname]);
 
   if (IS_MAINTENANCE) {
-    return <ErrorPage type="503" standalone />;
+    return (
+      <>
+        <SeoHead isMaintenance />
+        <ErrorPage type="503" standalone />
+      </>
+    );
   }
 
   return (
     <ErrorBoundary>
+      <SeoHead />
       <InitialLoader />
       <Routes>
         <Route element={<Layout />}>

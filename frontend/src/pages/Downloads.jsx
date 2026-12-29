@@ -10,7 +10,7 @@ import './Downloads.css';
  * Add verified PDF / document entries here as they become available:
  * {
  *   id: 'unique-id',
- *   category: 'company-profile' | 'service-brochures' | 'certificates' | 'forms',
+ *   category: 'company-profile' | 'service-brochures' | 'certificates' | 'forms' | 'vendor-registration' | 'shipment-forms',
  *   title: 'English Title',
  *   titleAr: 'Arabic Title',
  *   description: 'Short English description.',
@@ -29,12 +29,18 @@ const CATEGORIES = [
   { id: 'service-brochures', en: 'Service Brochures', ar: 'كتيبات الخدمات' },
   { id: 'certificates', en: 'Certificates', ar: 'الشهادات' },
   { id: 'forms', en: 'Forms', ar: 'النماذج' },
+  {
+    id: 'vendor-registration',
+    en: 'Vendor Registration Documents',
+    ar: 'مستندات تسجيل الموردين',
+  },
+  { id: 'shipment-forms', en: 'Shipment Forms', ar: 'نماذج الشحن' },
 ];
 
 const COPY = {
   en: {
     heroAria: 'YAS Logistics Resource Centre',
-    heroLine1: 'EXPLORE YAS.',
+    heroLine1: 'EXPLORE YAS',
     heroLine2: 'KNOW US BETTER',
     heroDesc:
       'Company profiles, service guides and essential documents — all in one place.',

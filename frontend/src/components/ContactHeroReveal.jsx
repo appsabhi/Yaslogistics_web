@@ -10,7 +10,7 @@ const SHIPYARD_SM =
 const SHIPYARD_FALLBACK =
   '/images/international-container-cargo-ship-harborfreight-transportation-shipping-ai-generative.jpg';
 
-export default function ContactHeroReveal({ copy }) {
+export default function ContactHeroReveal({ copy, onSelectMode }) {
   const heroRef = useRef(null);
   const canvasRef = useRef(null);
   const headRef = useRef(null);
@@ -427,7 +427,10 @@ export default function ContactHeroReveal({ copy }) {
       H = hero.clientHeight || 1;
       renderer.setSize(W, H, false);
       const portrait = W / H < 1;
-      ppu = Math.min((W * (portrait ? 0.93 : 0.85)) / 16.5, (H * 0.4) / 4.1);
+      const isMobile = W <= 768;
+      ppu = isMobile
+        ? Math.min((W * 1.18) / 16.5, (H * 0.56) / 4.1)
+        : Math.min((W * (portrait ? 0.93 : 0.85)) / 16.5, (H * 0.4) / 4.1);
       const roofY = head.offsetTop + line2.offsetTop + line2.offsetHeight * 0.67;
       camera.aspect = W / H;
       const d = H / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * ppu);
@@ -569,13 +572,33 @@ export default function ContactHeroReveal({ copy }) {
           />
         )}
 
-        {/* Supporting Copy & CTA (appear cleanly once the lorry exits) */}
+        {/* CTA Buttons (appear cleanly once the lorry exits) */}
         <div className={`ct-hero__footer ${truckExited ? 'is-revealed' : ''}`}>
-          <p className="ct-hero__lead">{copy.heroDescription}</p>
-          <a href="#contact-form" className="ct-hero__cta">
-            <span>{copy.heroCta}</span>
-            <ArrowDown size={15} aria-hidden="true" />
-          </a>
+          <div className="ct-hero__actions">
+            <a
+              href="#contact-form"
+              className="ct-hero__cta"
+              onClick={(event) => {
+                if (!onSelectMode) return;
+                event.preventDefault();
+                onSelectMode('quote');
+              }}
+            >
+              <span>{copy.heroCtaQuote}</span>
+              <ArrowDown size={15} aria-hidden="true" />
+            </a>
+            <a
+              href="#contact-form"
+              className="ct-hero__cta-secondary"
+              onClick={(event) => {
+                if (!onSelectMode) return;
+                event.preventDefault();
+                onSelectMode('general');
+              }}
+            >
+              <span>{copy.heroCtaGeneral}</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

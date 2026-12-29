@@ -48,16 +48,16 @@ const CLIENT_SLOTS = [
 const HOME_COPY = {
   en: {
     heroLine1: 'Global Logistics,',
-    heroLine2: 'Delivered Worldwide.',
+    heroLine2: 'Delivered Worldwide',
     heroLead:
-      'Sea, land, and air freight connecting Saudi Arabia with global markets—backed by seamless customs clearance from port to doorstep.',
+      'Connecting Saudi Arabia to markets worldwide through reliable sea, land and air freight, with international logistics and customs clearance support to keep your shipments moving smoothly.',
     heroPrimaryCta: 'Explore Services',
     heroSecondaryCta: 'Request a Quote',
 
     introEyebrow: 'Who We Are',
     introHeading: 'Your strategic freight partner linking Saudi Arabia to global commerce.',
     introBody:
-      'YAS Logistics KSA coordinates road transport, ocean freight, air cargo, and customs clearance under one accountable operations desk. Whether moving commercial cargo across the Kingdom or across continents, we keep every shipment aligned with your schedule.',
+      'At YAS Logistics KSA, we help businesses move their goods across Saudi Arabia and to destinations worldwide. Our logistics services bring together road transport, ocean freight, air cargo and customs clearance, providing reliable freight forwarding solutions for commercial shipments. From local deliveries to international shipping, we coordinate every shipment with care, keeping your cargo moving smoothly and according to your schedule.',
     introCta: 'About YAS Logistics',
     introPoints: [
       { title: 'Multimodal Coordination', desc: 'Road, sea, and air freight managed seamlessly.' },
@@ -184,7 +184,7 @@ const HOME_COPY = {
     clientsHeading: 'Trusted by commercial and industrial partners',
     clientsNote: 'Client logo placeholders — ready for your partner brand marks.',
 
-    finalHeading: 'Move your next shipment with certainty.',
+    finalHeading: 'Move your next shipment with certainty',
     finalText:
       'Share your cargo requirements and target schedule with our team to discuss a suitable logistics solution.',
     finalPrimaryCta: 'Start a Shipment Inquiry',
@@ -380,23 +380,23 @@ export default function Home() {
 
           <div className="k-hero__actions">
             <Button
-              to="/services"
+              to="/contact"
               variant="accent"
               size="lg"
               className="k-hero__btn-primary"
               tabIndex={isInteractive ? undefined : -1}
             >
-              {copy.heroPrimaryCta}
+              {copy.heroSecondaryCta}
               <ArrowRight size={18} />
             </Button>
             <Button
-              to="/contact"
+              to="/services"
               variant="ghost-light"
               size="lg"
               className="k-hero__btn-secondary"
               tabIndex={isInteractive ? undefined : -1}
             >
-              {copy.heroSecondaryCta}
+              {copy.heroPrimaryCta}
             </Button>
           </div>
         </div>

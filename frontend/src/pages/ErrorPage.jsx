@@ -122,7 +122,13 @@ export default function ErrorPage({ type = '404', onRetry, standalone = false })
       <div className="container">
         {standalone && (
           <a href="/" className="err-standalone-brand">
-            <img src="/images/yas-logistics-logo.webp" alt="YAS Logistics KSA" />
+            <img
+              src="/images/yas-logistics-logo.webp"
+              alt="YAS Logistics KSA"
+              width="40"
+              height="40"
+              decoding="async"
+            />
             <span>YAS LOGISTICS</span>
           </a>
         )}

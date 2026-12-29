@@ -139,6 +139,15 @@ app.post('/api/contact', async (req, res) => {
   const name = typeof body.name === 'string' ? body.name.trim() : '';
   const email = typeof body.email === 'string' ? body.email.trim() : '';
   const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
+  const inquiryType = body.inquiryType === 'quote' ? 'quote' : 'general';
+  const serviceMap = {
+    road: 'Road Freight',
+    sea: 'Sea Freight',
+    air: 'Air Freight',
+    customs: 'Customs Clearance',
+  };
+  const serviceKey = typeof body.service === 'string' ? body.service.trim().toLowerCase() : '';
+  const serviceLabel = serviceMap[serviceKey] || '';
   const message = typeof body.message === 'string' ? body.message.trim() : '';
 
   if (!name || name.length < 2 || name.length > 120) {
@@ -162,16 +171,23 @@ app.post('/api/contact', async (req, res) => {
     });
   }
 
-  if (!message || message.length < 10 || message.length > 5000) {
+  if (inquiryType === 'quote' && !serviceLabel) {
     return res.status(400).json({
       status: 'error',
-      message: 'Please provide shipment details or a message (10 to 5000 characters).',
+      message: 'Please select a valid freight service for a quote request.',
+    });
+  }
+
+  if (message.length > 5000) {
+    return res.status(400).json({
+      status: 'error',
+      message: 'Message must be 5000 characters or fewer.',
     });
   }
 
   const payloadHash = crypto
     .createHash('sha256')
-    .update(`${email.toLowerCase()}|${message}`)
+    .update(`${email.toLowerCase()}|${inquiryType}|${serviceKey}|${message}`)
     .digest('hex');
 
   const lastSentAt = recentSubmissionHashes.get(payloadHash);
@@ -197,6 +213,16 @@ app.post('/api/contact', async (req, res) => {
 
   const resend = new Resend(apiKey);
   const safeName = name.replace(/[\r\n]+/g, ' ');
+  const inquiryLabel = inquiryType === 'quote' ? 'Freight Quote' : 'General Inquiry';
+  const formattedMessage = [
+    `Inquiry Type: ${inquiryLabel}`,
+    serviceLabel ? `Selected Service: ${serviceLabel}` : null,
+    '',
+    'Message:',
+    message || 'No additional message provided.',
+  ]
+    .filter((line) => line !== null)
+    .join('\n');
 
   try {
     const { data, error } = await resend.emails.send({
@@ -209,7 +235,9 @@ app.post('/api/contact', async (req, res) => {
           CUSTOMER_NAME: safeName,
           CUSTOMER_EMAIL: email,
           CUSTOMER_PHONE: phone || 'Not provided',
-          CUSTOMER_MESSAGE: message,
+          CUSTOMER_MESSAGE: formattedMessage,
+          INQUIRY_TYPE: inquiryLabel,
+          SELECTED_SERVICE: serviceLabel || 'General Inquiry',
         },
       },
     });
@@ -246,8 +274,134 @@ app.use('/api', (req, res) => {
   });
 });
 
+// Canonical domain redirect (www -> apex HTTPS) in production
+app.use((req, res, next) => {
+  const host = (req.get('x-forwarded-host') || req.get('host') || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
+  if (host === 'www.yaslogisticsksa.com') {
+    return res.redirect(301, `https://yaslogisticsksa.com${req.originalUrl}`);
+  }
+  return next();
+});
+
 // Serve built React frontend in production when frontend/dist is present
 const frontendDistPath = path.resolve(__dirname, '../frontend/dist');
+const CANONICAL_ORIGIN = 'https://yaslogisticsksa.com';
+const SEO_ROUTE_META = {
+  '/': {
+    title: 'YAS Logistics | Freight & Logistics Services in Saudi Arabia',
+    description:
+      'YAS Logistics KSA provides road transport, sea freight, air freight, freight forwarding and customs clearance services, connecting Saudi Arabia with markets worldwide.',
+    image: `${CANONICAL_ORIGIN}/images/cargo-truck-driving-past-cargo-ship-airplane-sunset.webp`,
+    status: 200,
+    robots: 'index, follow',
+  },
+  '/about': {
+    title: 'About Us | YAS Logistics KSA',
+    description:
+      'Learn how YAS Logistics KSA connects Saudi Arabia with international trade corridors through coordinated road, sea, air freight and customs clearance.',
+    image: `${CANONICAL_ORIGIN}/images/cargo-ship-and-crane-at-port.webp`,
+    status: 200,
+    robots: 'index, follow',
+  },
+  '/services': {
+    title: 'Freight & Customs Services | YAS Logistics KSA',
+    description:
+      'Explore Road Freight, Sea Freight, Air Freight and Customs Clearance services from YAS Logistics KSA for local and international cargo movement.',
+    image: `${CANONICAL_ORIGIN}/images/services-cargo-hero.webp`,
+    status: 200,
+    robots: 'index, follow',
+  },
+  '/downloads': {
+    title: 'Downloads & Resource Centre | YAS Logistics KSA',
+    description:
+      'Access YAS Logistics KSA company profiles, service brochures, certificates, vendor registration documents and shipment forms.',
+    image: `${CANONICAL_ORIGIN}/images/cargo-truck-driving-past-cargo-ship-airplane-sunset.webp`,
+    status: 200,
+    robots: 'index, follow',
+  },
+  '/contact': {
+    title: 'Contact Us & Request a Freight Quote | YAS Logistics KSA',
+    description:
+      'Contact YAS Logistics KSA in Jeddah for freight quotes, shipment inquiries, road, sea and air cargo coordination, and customs clearance support.',
+    image: `${CANONICAL_ORIGIN}/images/cargo-truck-driving-past-cargo-ship-airplane-sunset.webp`,
+    status: 200,
+    robots: 'index, follow',
+  },
+};
+
+function escapeHtmlAttr(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function renderRouteHtml(baseHtml, reqPath) {
+  const normalized =
+    reqPath !== '/' && reqPath.endsWith('/') ? reqPath.slice(0, -1) : reqPath;
+  const meta = SEO_ROUTE_META[normalized] || {
+    title: 'Page Not Found | YAS Logistics KSA',
+    description: 'The requested page could not be found on YAS Logistics KSA.',
+    image: `${CANONICAL_ORIGIN}/images/cargo-truck-driving-past-cargo-ship-airplane-sunset.webp`,
+    status: normalized.startsWith('/error/') ? 200 : 404,
+    robots: 'noindex, nofollow',
+  };
+  const canonicalUrl = `${CANONICAL_ORIGIN}${normalized === '/' ? '/' : normalized}`;
+  const safeTitle = escapeHtmlAttr(meta.title);
+  const safeDesc = escapeHtmlAttr(meta.description);
+  const safeImage = escapeHtmlAttr(meta.image);
+  const safeCanonical = escapeHtmlAttr(canonicalUrl);
+
+  const html = baseHtml
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`)
+    .replace(
+      /<meta\s+name="description"[^>]*>/i,
+      `<meta name="description" content="${safeDesc}" />`
+    )
+    .replace(
+      /<meta\s+name="robots"[^>]*>/i,
+      `<meta name="robots" content="${meta.robots}" />`
+    )
+    .replace(
+      /<link\s+rel="canonical"[^>]*>/i,
+      `<link rel="canonical" href="${safeCanonical}" />`
+    )
+    .replace(
+      /<meta\s+property="og:title"[^>]*>/i,
+      `<meta property="og:title" content="${safeTitle}" />`
+    )
+    .replace(
+      /<meta\s+property="og:description"[^>]*>/i,
+      `<meta property="og:description" content="${safeDesc}" />`
+    )
+    .replace(
+      /<meta\s+property="og:url"[^>]*>/i,
+      `<meta property="og:url" content="${safeCanonical}" />`
+    )
+    .replace(
+      /<meta\s+property="og:image"[^>]*>/i,
+      `<meta property="og:image" content="${safeImage}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:title"[^>]*>/i,
+      `<meta name="twitter:title" content="${safeTitle}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:description"[^>]*>/i,
+      `<meta name="twitter:description" content="${safeDesc}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:image"[^>]*>/i,
+      `<meta name="twitter:image" content="${safeImage}" />`
+    );
+
+  return { status: meta.status, html };
+}
+
 if (fs.existsSync(frontendDistPath)) {
   app.use(
     '/assets',
@@ -272,7 +426,14 @@ if (fs.existsSync(frontendDistPath)) {
 
   app.get('*', (req, res) => {
     res.setHeader('Cache-Control', 'no-cache');
-    res.sendFile(path.join(frontendDistPath, 'index.html'));
+    const indexPath = path.join(frontendDistPath, 'index.html');
+    try {
+      const baseHtml = fs.readFileSync(indexPath, 'utf8');
+      const { status, html } = renderRouteHtml(baseHtml, req.path);
+      return res.status(status).type('html').send(html);
+    } catch {
+      return res.sendFile(indexPath);
+    }
   });
 } else {
   app.get('/', (req, res) => {

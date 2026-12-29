@@ -15,6 +15,13 @@ export default function Footer() {
     { label: t('nav.contact'), to: '/contact' },
   ];
 
+  const serviceLinks = [
+    { label: t('services.items.road.label'), to: '/services#road-freight' },
+    { label: t('services.items.sea.label'), to: '/services#sea-freight' },
+    { label: t('services.items.air.label'), to: '/services#air-freight' },
+    { label: t('services.items.customs.label'), to: '/services#customs-clearance' },
+  ];
+
   return (
     <footer className="footer">
       <div className="container">
@@ -37,6 +44,19 @@ export default function Footer() {
             <h4 className="footer__heading">{t('footer.navTitle')}</h4>
             <ul className="footer__list">
               {links.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className="footer__link">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="footer__heading">{t('footer.servicesTitle')}</h4>
+            <ul className="footer__list">
+              {serviceLinks.map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className="footer__link">
                     {item.label}

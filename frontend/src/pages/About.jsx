@@ -196,9 +196,9 @@ export default function About() {
               transition={{ duration: 0.72, delay: 0.12, ease: EASE_OUT_EXPO }}
             >
               <h2 id="ab-who-story-title">
-                <span>{ar ? 'الناس.' : 'PEOPLE.'}</span>
-                <span>{ar ? 'الغرض.' : 'PURPOSE.'}</span>
-                <span className="ab-who-story__title-accent">{ar ? 'التقدم.' : 'PROGRESS.'}</span>
+                <span>{ar ? 'الناس.' : 'PEOPLE'}</span>
+                <span>{ar ? 'الغرض.' : 'PURPOSE'}</span>
+                <span className="ab-who-story__title-accent">{ar ? 'التقدم.' : 'PROGRESS'}</span>
               </h2>
               <p className="ab-who-story__paragraph">
                 {ar

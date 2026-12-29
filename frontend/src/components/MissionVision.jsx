@@ -71,7 +71,7 @@ export default function MissionVision() {
               {ar ? 'ما يوجه' : 'WHAT GUIDES'}
             </motion.span>
             <motion.span className="mv__title-line mv__title-line--green" {...fadeUp(0.22)}>
-              {ar ? 'رحلتنا.' : 'OUR JOURNEY.'}
+              {ar ? 'رحلتنا.' : 'OUR JOURNEY'}
             </motion.span>
           </h2>
         </div>
@@ -96,7 +96,7 @@ export default function MissionVision() {
               <motion.p className="mv__panel-text" {...fadeUp(1.6)}>
                 {ar
                   ? 'تبسيط الخدمات اللوجستية الدولية من خلال حلول شحن موثوقة وتنسيق فعال والتزام بتقديم قيمة لعملائنا.'
-                  : 'To simplify international logistics through dependable freight solutions, efficient coordination and a commitment to delivering value to our customers.'}
+                  : 'Our mission is to make global shipping easier for businesses by providing dependable freight services, thoughtful support and smooth coordination at every step.'}
               </motion.p>
             </div>
           </motion.div>
@@ -120,7 +120,7 @@ export default function MissionVision() {
               <motion.p className="mv__panel-text" {...fadeUp(3.05)}>
                 {ar
                   ? 'بناء روابط دائمة عبر الأسواق العالمية من خلال أن نصبح اسمًا موثوقًا في الخدمات اللوجستية والشحن الدولي.'
-                  : 'To build lasting connections across global markets by becoming a trusted name in international logistics and freight movement.'}
+                  : 'Our vision is to become a trusted logistics partner, helping businesses in Saudi Arabia connect with opportunities and markets around the world.'}
               </motion.p>
             </div>
           </motion.div>

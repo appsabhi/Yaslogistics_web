@@ -66,7 +66,7 @@ const GLOBAL_NOTES = [
   {
     num: '03',
     title: 'Clearance Readiness',
-    desc: 'Preparing structured import and export documentation ahead of arrival for smooth release.',
+    desc: 'Ensuring accurate import and export documentation for efficient customs clearance and reliable freight forwarding in Saudi Arabia.',
   },
 ];
 
@@ -109,9 +109,9 @@ export default function GlobalConnectivity() {
           >
             <span className="ab-label">{ar ? 'الاتصال العالمي' : 'Global Connectivity'}</span>
             <h2 className="ab-world__title">
-              {ar ? 'اتصال دولي.' : 'Connected internationally.'}
+              {ar ? 'اتصال دولي.' : 'Connected internationally'}
               <span className="ab-world__accent">
-                {ar ? ' منسق من المملكة.' : ' Coordinated from KSA.'}
+                {ar ? ' منسق من المملكة.' : ' Coordinated from KSA'}
               </span>
             </h2>
           </motion.div>
@@ -125,7 +125,7 @@ export default function GlobalConnectivity() {
           >
             {ar
               ? 'تربط ياس للخدمات اللوجستية المملكة بالأسواق التجارية عالميًا، وتنسق الشحن البري والبحري والجوي والوثائق الجمركية عبر الممرات الدولية.'
-              : 'YAS Logistics KSA links businesses in the Kingdom with commercial markets worldwide — aligning road, sea, air, and customs documentation across international freight corridors.'}
+              : ''}
           </motion.p>
         </div>
 

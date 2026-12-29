@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import * as THREE from 'three';
 import { useLanguage } from '../context/LanguageContext';
 import './ServicesJourney.css';
 
 const SERVICE_SLOTS = [
-  { id: 'customs', side: 'right' },
-  { id: 'road', side: 'left' },
-  { id: 'sea', side: 'right' },
-  { id: 'air', side: 'left' },
+  { id: 'customs', side: 'right', hash: 'customs-clearance', targetU: 0.25 },
+  { id: 'road', side: 'left', hash: 'road-freight', targetU: 1.35 },
+  { id: 'sea', side: 'right', hash: 'sea-freight', targetU: 2.35 },
+  { id: 'air', side: 'left', hash: 'air-freight', targetU: 3.35 },
 ];
 
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
@@ -137,7 +139,7 @@ function createProceduralTextures() {
   return { asphalt, concrete, containerBrand, corrugationBump };
 }
 
-export default function ServicesJourney() {
+export default function ServicesJourney({ onActiveServiceChange }) {
   const { messages, t } = useLanguage();
   const journeyRef = useRef(null);
   const viewRef = useRef(null);
@@ -148,6 +150,9 @@ export default function ServicesJourney() {
   const railLabelRef = useRef(null);
   const railSubRef = useRef(null);
   const railDotRefs = useRef([]);
+  const lastActiveIdRef = useRef(null);
+  const onActiveChangeRef = useRef(onActiveServiceChange);
+  onActiveChangeRef.current = onActiveServiceChange;
   const [webglFailed, setWebglFailed] = useState(false);
 
   const services = useMemo(
@@ -217,14 +222,22 @@ export default function ServicesJourney() {
       }
 
       // Update live vertical progress rail
+      const activeIdx = Math.min(3, Math.max(0, Math.floor(u + 0.34)));
+      const jRect = journeyEl.getBoundingClientRect();
+      const inJourney =
+        jRect.top < window.innerHeight * 0.45 && jRect.bottom > window.innerHeight * 0.55;
+      const nextActiveId = inJourney ? SERVICE_SLOTS[activeIdx].id : null;
+      if (lastActiveIdRef.current !== nextActiveId) {
+        lastActiveIdRef.current = nextActiveId;
+        if (onActiveChangeRef.current) {
+          onActiveChangeRef.current(nextActiveId);
+        }
+      }
+
       if (railInnerRef.current && railFillRef.current && railLabelRef.current && railSubRef.current) {
-        const jRect = journeyEl.getBoundingClientRect();
-        const inJourney =
-          jRect.top < window.innerHeight * 0.45 && jRect.bottom > window.innerHeight * 0.55;
         railInnerRef.current.classList.toggle('is-visible', inJourney);
         railFillRef.current.style.transform = `scaleY(${clamp01(u / 3.55)})`;
 
-        const activeIdx = Math.min(3, Math.max(0, Math.floor(u + 0.34)));
         railLabelRef.current.textContent = activeServices[activeIdx].short;
         railSubRef.current.textContent =
           activeIdx === 0 && u > 0.52 ? gateRelease : activeServices[activeIdx].phase;
@@ -1042,6 +1055,15 @@ export default function ServicesJourney() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
+              <div className="sj-copy__actions">
+                <Link
+                  to={`/contact?service=${id}&mode=quote#contact-form`}
+                  className="sj-copy__cta"
+                >
+                  <span>{t('services.requestQuote')}</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
             </article>
           ))}
         </div>
@@ -1049,26 +1071,52 @@ export default function ServicesJourney() {
 
       {/* Pure scroll-track spacer driving Three.js camera, vehicles & card cross-transitions */}
       <div ref={storyRef} className="sj-story" aria-hidden={!webglFailed}>
-        {webglFailed &&
-          services.map(({ id, side, num, label, headline, desc, items }) => (
-            <article key={id} className={`sj-copy sj-copy--fallback sj-copy--${side}`}>
-              <p className="sj-copy__meta">
-                <span className="sj-copy__rule" aria-hidden="true" />
-                <span className="sj-copy__num">{num}</span>
-                <span>{label}</span>
-              </p>
-              <h2 className="sj-copy__title">{headline}</h2>
-              <p className="sj-copy__desc">{desc}</p>
-              <p className="sj-copy__subhead">{t('services.keyCapabilities')}</p>
-              <ul className="sj-copy__list">
-                {items.map((item) => (
-                  <li key={item} className="is-on">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </article>
+        {!webglFailed &&
+          SERVICE_SLOTS.map(({ id, hash, targetU }) => (
+            <span
+              key={id}
+              id={hash}
+              className="sj-anchor"
+              style={{ top: `${(targetU / SERVICE_SLOTS.length) * 100}%` }}
+              aria-hidden="true"
+            />
           ))}
+        {webglFailed &&
+          services.map(({ id, side, num, label, headline, desc, items }) => {
+            const slot = SERVICE_SLOTS.find((s) => s.id === id);
+            return (
+              <article
+                key={id}
+                id={slot?.hash}
+                className={`sj-copy sj-copy--fallback sj-copy--${side}`}
+              >
+                <p className="sj-copy__meta">
+                  <span className="sj-copy__rule" aria-hidden="true" />
+                  <span className="sj-copy__num">{num}</span>
+                  <span>{label}</span>
+                </p>
+                <h2 className="sj-copy__title">{headline}</h2>
+                <p className="sj-copy__desc">{desc}</p>
+                <p className="sj-copy__subhead">{t('services.keyCapabilities')}</p>
+                <ul className="sj-copy__list">
+                  {items.map((item) => (
+                    <li key={item} className="is-on">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="sj-copy__actions">
+                  <Link
+                    to={`/contact?service=${id}&mode=quote#contact-form`}
+                    className="sj-copy__cta"
+                  >
+                    <span>{t('services.requestQuote')}</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
       </div>
     </section>
   );

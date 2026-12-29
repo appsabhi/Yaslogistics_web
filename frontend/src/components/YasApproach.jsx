@@ -6,17 +6,17 @@ const STAGES = [
   {
     number: '01',
     title: 'Understand',
-    text: 'We take time to understand your logistics requirements and priorities.',
+    text: 'We take the time to understand your shipping needs and find the right logistics solutions for your business.',
   },
   {
     number: '02',
     title: 'Coordinate',
-    text: 'We focus on careful planning and coordination to keep every movement on track.',
+    text: 'From road transport to sea and air freight, we coordinate every shipment carefully to keep your cargo moving smoothly.',
   },
   {
     number: '03',
     title: 'Deliver',
-    text: 'We aim to make every logistics experience smooth, reliable and straightforward.',
+    text: 'With reliable freight services and customs clearance support, we help your goods reach their destination with ease.',
   },
 ];
 
@@ -149,8 +149,8 @@ export default function YasApproach() {
         <div>
           <small>{ar ? '02 / نهج ياس' : '02 / THE YAS APPROACH'}</small>
           <h1 id="yas-approach-title">
-            {ar ? 'نقود الخدمات اللوجستية إلى الأمام،' : 'Moving Logistics Forward,'}
-            <span>{ar ? 'خطوة واحدة في كل مرة.' : 'One Step at a Time.'}</span>
+            {ar ? 'نقود الخدمات اللوجستية إلى الأمام،' : 'Beyond Logistics'}
+            <span>{ar ? 'خطوة واحدة في كل مرة.' : ' Delivering Trust'}</span>
           </h1>
         </div>
         <p>
@@ -169,6 +169,8 @@ export default function YasApproach() {
                 <img
                   src="/images/yas-approach-ship.webp"
                   alt=""
+                  width="1196"
+                  height="232"
                   loading="lazy"
                   decoding="async"
                 />
@@ -206,7 +208,7 @@ export default function YasApproach() {
           </div>
 
           <h2 ref={closingRef} className="yas-approach__closing">
-            {ar ? 'كل رحلة تهم.' : 'Every journey matters.'} <span>{ar ? 'كل حركة لها وزنها.' : 'Every movement counts.'}</span>
+            {ar ? 'كل رحلة تهم.' : 'Every journey matters'} <span>{ar ? 'كل حركة لها وزنها.' : 'Every movement counts'}</span>
           </h2>
         </div>
       </div>

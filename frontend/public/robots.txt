@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /error/
+
+Sitemap: https://yaslogisticsksa.com/sitemap.xml
